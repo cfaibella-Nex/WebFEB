@@ -388,9 +388,9 @@ function buildFooter(lang) {
 
 /* ── Crèdit Nexmetis Tech · NexSocial ── */
 const NX_CREDIT = {
-  es: '<span class="nx-credit__part">Diseño y desarrollo web por <a href="https://nexmetis.nexsocial.org/" target="_blank" rel="noopener">Nexmetis Tech</a></span> <span class="nx-credit__sep" aria-hidden="true">·</span> <span class="nx-credit__part">División tecnológica de <a href="https://nexsocial.org/" target="_blank" rel="noopener">NexSocial SCCL</a></span>',
-  ca: '<span class="nx-credit__part">Disseny i desenvolupament web per <a href="https://nexmetis.nexsocial.org/" target="_blank" rel="noopener">Nexmetis Tech</a></span> <span class="nx-credit__sep" aria-hidden="true">·</span> <span class="nx-credit__part">Divisió tecnològica de <a href="https://nexsocial.org/" target="_blank" rel="noopener">NexSocial SCCL</a></span>',
-  en: '<span class="nx-credit__part">Web design &amp; development by <a href="https://nexmetis.nexsocial.org/" target="_blank" rel="noopener">Nexmetis Tech</a></span> <span class="nx-credit__sep" aria-hidden="true">·</span> <span class="nx-credit__part">Technology division of <a href="https://nexsocial.org/" target="_blank" rel="noopener">NexSocial SCCL</a></span>',
+  es: '<span class="nx-credit__part">Diseño y desarrollo web por <a href="https://nexmetis.nexsocial.org/" target="_blank" rel="noopener nofollow">Nexmetis Tech</a></span> <span class="nx-credit__sep" aria-hidden="true">·</span> <span class="nx-credit__part">División tecnológica de <a href="https://nexsocial.org/" target="_blank" rel="noopener nofollow">NexSocial SCCL</a></span>',
+  ca: '<span class="nx-credit__part">Disseny i desenvolupament web per <a href="https://nexmetis.nexsocial.org/" target="_blank" rel="noopener nofollow">Nexmetis Tech</a></span> <span class="nx-credit__sep" aria-hidden="true">·</span> <span class="nx-credit__part">Divisió tecnològica de <a href="https://nexsocial.org/" target="_blank" rel="noopener nofollow">NexSocial SCCL</a></span>',
+  en: '<span class="nx-credit__part">Web design &amp; development by <a href="https://nexmetis.nexsocial.org/" target="_blank" rel="noopener nofollow">Nexmetis Tech</a></span> <span class="nx-credit__sep" aria-hidden="true">·</span> <span class="nx-credit__part">Technology division of <a href="https://nexsocial.org/" target="_blank" rel="noopener nofollow">NexSocial SCCL</a></span>',
 };
 function nxCredit(lang) { return NX_CREDIT[lang] || NX_CREDIT.es; }
 

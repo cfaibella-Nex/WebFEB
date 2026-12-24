@@ -33,11 +33,27 @@
 .pv-steps span { color: var(--humo-100); font-size: .9375rem; }
 .pv-steps--row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 
-/* ── Ocasions ── */
-.pv-occ { display: grid; grid-template-columns: 1fr 2.2fr; gap: clamp(24px, 5vw, 70px); }
-.pv-occ__t { font-family: var(--font-d); font-style: italic; font-weight: 500; font-size: clamp(1.4rem, 2.4vw, 2rem); color: var(--crimson); }
-.pv-occ li { font-family: var(--font-d); font-weight: 700; font-size: clamp(1.5rem, 3.4vw, 2.75rem); line-height: 1.15; padding: 14px 0; border-bottom: 1px solid var(--ivory-400); }
-.pv-occ li:first-child { padding-top: 0; }
+/* ── Ocasions: botons de vidre sobre les castanyoles ── */
+.occ { position: relative; overflow: hidden; background: #161517; color: var(--ivory-100); padding: clamp(76px, 10vw, 150px) var(--pad-x); }
+.occ::before { content: ''; position: absolute; inset: 0 0 0 auto; width: min(62%, 1000px); background: url(../assets/photos/castanuelas.jpg) 50% 34% / cover no-repeat; opacity: .8; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 45%); mask-image: linear-gradient(to right, transparent 0, #000 45%); }
+.occ::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, var(--granate) 0%, var(--granate) 34%, rgba(118,18,36,.72) 56%, rgba(118,18,36,.12) 100%); }
+.occ .section-inner { position: relative; z-index: 1; }
+.occ h2 { font-family: var(--font-d); font-size: clamp(2.5rem, 6.4vw, 5.4rem); line-height: 1; letter-spacing: -.01em; }
+.occ p { font-family: var(--font-d); font-style: italic; font-size: clamp(1.15rem, 2vw, 1.5rem); margin: 14px 0 38px; }
+.occ__list { display: flex; flex-wrap: wrap; gap: 14px; max-width: 860px; }
+.occ__b { padding: 19px 30px; font-family: var(--font-d); font-weight: 700; font-size: clamp(1.1rem, 1.7vw, 1.4rem); line-height: 1.2;
+  background: rgba(20,8,10,.42); border: 1px solid rgba(253,250,245,.34); border-radius: var(--petal);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  transition: background var(--trans), color var(--trans), border-radius .45s var(--ease); }
+.occ__b::after { content: '→'; margin-left: 12px; font-family: var(--font-b); font-weight: 400; }
+.occ__b:hover { background: var(--ivory-100); color: var(--granate); border-radius: 18px 3px 18px 3px; }
+.occ__b:focus-visible { outline: 2px solid var(--ivory-100); outline-offset: 3px; }
+@media (max-width: 768px) {
+  .occ { padding-top: 58vw; }
+  .occ::before { inset: 0 0 auto 0; width: 100%; height: 82vw; opacity: 1; -webkit-mask-image: none; mask-image: none; }
+  .occ::after { background: linear-gradient(to bottom, rgba(118,18,36,.05) 0, rgba(118,18,36,.55) 48vw, var(--granate) 80vw); }
+  .occ__b { padding: 16px 22px; }
+}
 
 /* ── Formulari ── */
 .pv-form { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
@@ -85,7 +101,7 @@
   .pv-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
   .pv-fmt--main { grid-column: 1 / -1; grid-row: auto; min-height: 460px; }
   .pv-fmt { min-height: 270px; }
-  .pv-live, .pv-form, .pv-band, .pv-occ, .tl-intro, .tl-card--main, .pv-steps--row { grid-template-columns: 1fr; }
+  .pv-live, .pv-form, .pv-band, .tl-intro, .tl-card--main, .pv-steps--row { grid-template-columns: 1fr; }
   .pv-steps--row { gap: 0; }
   .pv-live__video { max-width: 380px; width: 100%; }
   .pv-band__img { min-height: 0; aspect-ratio: 1; }
@@ -112,3 +128,38 @@
 [data-auto-video].is-playing video { opacity: 1; }
 .pv-band__img[data-auto-video] video { object-position: center 12%; }
 .pv-fmt img[src*="cantaora"] { object-position: center 4%; }
+
+/* ── Forma de pètal i ritme menys quadrat ── */
+.pv-fmt, .pv-live__video, .tl-ask, .fm-status { border-radius: var(--petal-l); }
+.pv-fmt .lnk { margin-top: 10px; color: var(--ivory-100); }
+.form-input, .form-select, .form-textarea { border-radius: 3px 12px 3px 12px; }
+.pv-band--dark { background: #111; }
+@media (min-width: 901px) {
+  .pv-band { position: relative; }
+  .pv-band__img { border-radius: 0 0 110px 0; }
+  .pv-band--rev .pv-band__img { order: 2; border-radius: 0 0 0 110px; }
+  .pv-mosaic { padding-bottom: 34px; }
+  .pv-fmt--dark { transform: translateY(34px); }
+  .pv-fmt--dark.fade-up.visible { transform: translateY(34px); }
+}
+.pv-band p strong { font-family: var(--font-d); font-size: 1.25rem; }
+
+/* ── Tablao: vídeos ── */
+.tb-vid { display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
+.tb-vid .section-title { font-size: clamp(2.2rem, 4.6vw, 3.9rem); line-height: 1.04; }
+.tb-vid .btn { margin-top: 26px; }
+.tb-vid .eventos-videos { margin: 0; max-width: none; align-items: start; }
+.tb-vid .eventos-videos .video-card { border-radius: var(--petal-l); }
+@media (min-width: 901px) { .tb-vid .eventos-videos .video-card:last-child { margin-top: 64px; } }
+@media (max-width: 900px) { .tb-vid { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .tb-vid .eventos-videos { grid-template-columns: 1fr 1fr; gap: 12px; } }
+
+/* ── Fiestas ── */
+.fs-head { background: var(--obsidian); padding: calc(var(--nav-h) + 56px) var(--pad-x) 56px; }
+.fs-head .section-inner { display: flex; align-items: center; gap: clamp(20px, 4vw, 52px); }
+.fs-head img { width: clamp(84px, 13vw, 150px); height: auto; }
+.fs-head .hero-title { font-size: clamp(2.3rem, 6vw, 5rem); margin-bottom: 10px; }
+.fs-head .hero-sub { margin: 0; }
+.fs-priv { text-align: center; }
+.fs-priv p { font-family: var(--font-d); font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.3rem); margin-bottom: 14px; }
+.fs-priv .lnk { color: var(--crimson); }

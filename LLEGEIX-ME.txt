@@ -11,9 +11,11 @@ FORMULARI (1 pas pendent)
 Fins llavors, el formulari obre el correu de la persona amb tot escrit
 i ofereix enviar-ho per WhatsApp.
 
-ON ÉS CADA COSA (menú: Inicio, Tablao, Eventos, Clases, Talleres, Galería)
-- tablao.html: dates del booking, programa, preus, vídeos i artistes
-- eventos.html: eventos privados (vídeo, formats, formulari) i tardeos
+ON ÉS CADA COSA (menú: Tablao, Eventos privados, Fiestas, Clases, Galería)
+- tablao.html: pròxima data (única connexió amb el booking), vídeos,
+  l'espectacle, artistes, programa i preus
+- eventos.html: eventos privados i formulari; enllaça a talleres.html
+- fiestas.html: tardeos de Los Claveles. Estàtica: les dates, al booking
 - eventos-privados.html: només redirigeix a eventos.html
 - Vídeos nous: assets/videos/evento-privado.mp4 i evento-hotel.mp4
   (gravats de les històries d'Instagram; sense lloc, client ni so)

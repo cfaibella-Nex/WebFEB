@@ -88,11 +88,13 @@ const i18n = {
     "pv.f4_d": "Música en directo para que la fiesta se ponga a bailar.",
     "pv.f5_t": "Masterclass",
     "pv.f5_d": "Una clase de flamenco para tus invitados o tu equipo. No hace falta experiencia.",
-    "pv.o_title": "Lo llevamos a",
-    "pv.o1": "Bodas, comuniones y bautizos",
-    "pv.o2": "Cenas y eventos de empresa",
-    "pv.o3": "Cumpleaños y fiestas privadas",
-    "pv.o4": "Hoteles, restaurantes y espacios",
+    "pv.o_title": "¿Para qué ocasión?",
+    "pv.o1": "Una boda",
+    "pv.o5": "Una comunión o bautizo",
+    "pv.o_sub": "Elige una y te preparamos la propuesta",
+    "pv.o2": "Una cena o evento de empresa",
+    "pv.o3": "Un cumpleaños o fiesta privada",
+    "pv.o4": "Un hotel, restaurante o espacio",
     "pv.v_title": "Así se vive de cerca",
     "pv.v_desc": "Vídeo real de una cena privada, con nuestros artistas entre las mesas.",
     "pv.v_cue": "Ver el vídeo",
@@ -172,6 +174,21 @@ const i18n = {
     "tl.d4_t": "Idiomas",
     "tl.d4_d": "Español, catalán e inglés.",
     "tl.f_title": "Cuéntanos qué necesitas y te enviamos una propuesta",
+    /* Menú, fiestas y tarjetas de la home */
+    "nav.fiestas": "Fiestas",
+    "hs.tablao_d": "Flamenco puro en un espacio íntimo. Cante, toque y baile a un palmo del público.",
+    "hs.tablao_c": "Ver el tablao",
+    "hs.priv_d": "Bodas, cenas de empresa y celebraciones con nuestros artistas en directo, donde tú digas.",
+    "hs.priv_c": "Pedir presupuesto",
+    "hs.fies_d": "Los tardeos de Los Claveles: música en vivo, baile y buen ambiente en Barcelona y Granollers.",
+    "hs.fies_c": "Ver las fiestas",
+    "hs.clas_t": "Clases de baile",
+    "hs.clas_d": "Sevillanas y flamenco para adultos de todos los niveles, desde cero.",
+    "hs.clas_c": "Ver horarios",
+    "fs.title": "Fiestas flamencas",
+    "fs.sub": "Los tardeos de Los Claveles, en Barcelona y Granollers",
+    "fs.priv": "¿Quieres una fiesta solo para los tuyos?",
+    "pv.taller": "Ver los talleres para grupos",
     'footer.services': 'Servicios',
     'footer.company':  'Compañía',
     'footer.contact':  'Contacto',
@@ -285,11 +302,13 @@ const i18n = {
     "pv.f4_d": "Música en directe perquè la festa es posi a ballar.",
     "pv.f5_t": "Masterclass",
     "pv.f5_d": "Una classe de flamenc per als teus convidats o el teu equip. No cal experiència.",
-    "pv.o_title": "Ho portem a",
-    "pv.o1": "Casaments, comunions i batejos",
-    "pv.o2": "Sopars i esdeveniments d’empresa",
-    "pv.o3": "Aniversaris i festes privades",
-    "pv.o4": "Hotels, restaurants i espais",
+    "pv.o_title": "Per a quina ocasió?",
+    "pv.o1": "Un casament",
+    "pv.o5": "Una comunió o bateig",
+    "pv.o_sub": "Tria’n una i et preparem la proposta",
+    "pv.o2": "Un sopar o esdeveniment d’empresa",
+    "pv.o3": "Un aniversari o festa privada",
+    "pv.o4": "Un hotel, restaurant o espai",
     "pv.v_title": "Així es viu de prop",
     "pv.v_desc": "Vídeo real d’un sopar privat, amb els nostres artistes entre les taules.",
     "pv.v_cue": "Veure el vídeo",
@@ -369,6 +388,21 @@ const i18n = {
     "tl.d4_t": "Idiomes",
     "tl.d4_d": "Castellà, català i anglès.",
     "tl.f_title": "Explica’ns què necessites i t’enviem una proposta",
+    /* Menú, fiestas y tarjetas de la home */
+    "nav.fiestas": "Festes",
+    "hs.tablao_d": "Flamenc pur en un espai íntim. Cant, toc i ball a un pam del públic.",
+    "hs.tablao_c": "Veure el tablao",
+    "hs.priv_d": "Casaments, sopars d’empresa i celebracions amb els nostres artistes en directe, on tu diguis.",
+    "hs.priv_c": "Demanar pressupost",
+    "hs.fies_d": "Els tardeos de Los Claveles: música en viu, ball i bon ambient a Barcelona i Granollers.",
+    "hs.fies_c": "Veure les festes",
+    "hs.clas_t": "Classes de ball",
+    "hs.clas_d": "Sevillanes i flamenc per a adults de tots els nivells, des de zero.",
+    "hs.clas_c": "Veure horaris",
+    "fs.title": "Festes flamenques",
+    "fs.sub": "Els tardeos de Los Claveles, a Barcelona i Granollers",
+    "fs.priv": "Vols una festa només per als teus?",
+    "pv.taller": "Veure els tallers per a grups",
     'footer.services': 'Serveis',
     'footer.company':  'Companyia',
     'footer.contact':  'Contacte',
@@ -482,11 +516,13 @@ const i18n = {
     "pv.f4_d": "Live music to get the whole party dancing.",
     "pv.f5_t": "Masterclass",
     "pv.f5_d": "A flamenco class for your guests or your team. No experience needed.",
-    "pv.o_title": "We bring it to",
-    "pv.o1": "Weddings, communions and christenings",
-    "pv.o2": "Company dinners and events",
-    "pv.o3": "Birthdays and private parties",
-    "pv.o4": "Hotels, restaurants and venues",
+    "pv.o_title": "What’s the occasion?",
+    "pv.o1": "A wedding",
+    "pv.o5": "A communion or christening",
+    "pv.o_sub": "Pick one and we’ll prepare your proposal",
+    "pv.o2": "A company dinner or event",
+    "pv.o3": "A birthday or private party",
+    "pv.o4": "A hotel, restaurant or venue",
     "pv.v_title": "What it feels like up close",
     "pv.v_desc": "Real footage of a private dinner, with our artists among the tables.",
     "pv.v_cue": "Watch the video",
@@ -566,6 +602,21 @@ const i18n = {
     "tl.d4_t": "Languages",
     "tl.d4_d": "Spanish, Catalan and English.",
     "tl.f_title": "Tell us what you need and we will send you a proposal",
+    /* Menú, fiestas y tarjetas de la home */
+    "nav.fiestas": "Parties",
+    "hs.tablao_d": "Pure flamenco in an intimate space. Singing, guitar and dance up close.",
+    "hs.tablao_c": "See the tablao",
+    "hs.priv_d": "Weddings, company dinners and celebrations with our artists live, wherever you choose.",
+    "hs.priv_c": "Request a quote",
+    "hs.fies_d": "Los Claveles afternoon parties: live music, dancing and great atmosphere in Barcelona and Granollers.",
+    "hs.fies_c": "See the parties",
+    "hs.clas_t": "Dance classes",
+    "hs.clas_d": "Sevillanas and flamenco for adults of all levels, from scratch.",
+    "hs.clas_c": "See timetable",
+    "fs.title": "Flamenco parties",
+    "fs.sub": "Los Claveles afternoon parties, in Barcelona and Granollers",
+    "fs.priv": "Want a party just for your group?",
+    "pv.taller": "See our group workshops",
     'footer.services': 'Services',
     'footer.company':  'Company',
     'footer.contact':  'Contact',
@@ -615,12 +666,11 @@ function buildNav(lang) {
       <span class="nav-logo-text">Flamenco &amp; Events<em>Barcelona</em></span>
     </a>
     <div class="nav-links">
-      <a class="nav-link ${active('index.html')}"           href="${root}index.html"           data-i18n="nav.inicio">${t['nav.inicio']}</a>
-      <a class="nav-link ${active('tablao.html')}"          href="${root}tablao.html"          data-i18n="nav.tablao">${t['nav.tablao']}</a>
-      <a class="nav-link ${active('eventos.html')}"         href="${root}eventos.html"         data-i18n="nav.eventos">${t['nav.eventos']}</a>
-      <a class="nav-link ${active('clases.html')}"          href="${root}clases.html"          data-i18n="nav.clases">${t['nav.clases']}</a>
-      <a class="nav-link ${active('talleres.html')}"        href="${root}talleres.html"        data-i18n="nav.talleres">${t['nav.talleres']}</a>
-      <a class="nav-link ${active('galeria.html')}"         href="${root}galeria.html"         data-i18n="nav.galeria">${t['nav.galeria']}</a>
+      <a class="nav-link ${active('tablao.html')}" href="${root}tablao.html" data-i18n="nav.tablao">${t['nav.tablao']}</a>
+      <a class="nav-link ${active('eventos.html')}" href="${root}eventos.html" data-i18n="nav.privados">${t['nav.privados']}</a>
+      <a class="nav-link ${active('fiestas.html')}" href="${root}fiestas.html" data-i18n="nav.fiestas">${t['nav.fiestas']}</a>
+      <a class="nav-link ${active('clases.html')}" href="${root}clases.html" data-i18n="nav.clases">${t['nav.clases']}</a>
+      <a class="nav-link ${active('galeria.html')}" href="${root}galeria.html" data-i18n="nav.galeria">${t['nav.galeria']}</a>
     </div>
     <div class="lang-sw">
       <button class="lang-btn ${lang==='es'?'active':''}" data-lang="es">ES</button>
@@ -636,9 +686,9 @@ function buildNav(lang) {
 <div class="nav-mobile" id="nav-mobile">
   <a class="nav-link" href="${root}index.html" data-i18n="nav.inicio">${t['nav.inicio']}</a>
   <a class="nav-link" href="${root}tablao.html" data-i18n="nav.tablao">${t['nav.tablao']}</a>
-  <a class="nav-link" href="${root}eventos.html" data-i18n="nav.eventos">${t['nav.eventos']}</a>
+  <a class="nav-link" href="${root}eventos.html" data-i18n="nav.privados">${t['nav.privados']}</a>
+  <a class="nav-link" href="${root}fiestas.html" data-i18n="nav.fiestas">${t['nav.fiestas']}</a>
   <a class="nav-link" href="${root}clases.html" data-i18n="nav.clases">${t['nav.clases']}</a>
-  <a class="nav-link" href="${root}talleres.html" data-i18n="nav.talleres">${t['nav.talleres']}</a>
   <a class="nav-link" href="${root}galeria.html" data-i18n="nav.galeria">${t['nav.galeria']}</a>
   <a class="nav-link" href="${root}contacto.html" data-i18n="nav.contacto">${t['nav.contacto']}</a>
   <div class="lang-sw">
@@ -666,11 +716,12 @@ function buildFooter(lang) {
     <div>
       <div class="footer-heading" data-i18n="footer.services">${t['footer.services']}</div>
       <div class="footer-links">
-        <a href="${root}tablao.html"    class="footer-link" data-i18n="nav.tablao">${t['nav.tablao']}</a>
-        <a href="${root}talleres.html"  class="footer-link" data-i18n="nav.talleres">${t['nav.talleres']}</a>
-        <a href="${root}clases.html"    class="footer-link" data-i18n="nav.clases">${t['nav.clases']}</a>
-        <a href="${root}eventos.html"   class="footer-link" data-i18n="nav.eventos">${t['nav.eventos']}</a>
-        <a href="${root}contacto.html"  class="footer-link" data-i18n="nav.contacto">${t['nav.contacto']}</a>
+        <a href="${root}tablao.html" class="footer-link" data-i18n="nav.tablao">${t['nav.tablao']}</a>
+        <a href="${root}eventos.html" class="footer-link" data-i18n="nav.privados">${t['nav.privados']}</a>
+        <a href="${root}fiestas.html" class="footer-link" data-i18n="nav.fiestas">${t['nav.fiestas']}</a>
+        <a href="${root}clases.html" class="footer-link" data-i18n="nav.clases">${t['nav.clases']}</a>
+        <a href="${root}talleres.html" class="footer-link" data-i18n="nav.talleres">${t['nav.talleres']}</a>
+        <a href="${root}contacto.html" class="footer-link" data-i18n="nav.contacto">${t['nav.contacto']}</a>
       </div>
     </div>
     <div>

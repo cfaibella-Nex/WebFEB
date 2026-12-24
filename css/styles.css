@@ -27,6 +27,9 @@
   --sec-y:    clamp(60px, 8vw, 100px);
   --ease:     cubic-bezier(0.16, 1, 0.3, 1);
   --trans:    220ms ease;
+  /* Pètal: dues cantonades rodones i dues vives. La mateixa forma a botons i targetes */
+  --petal:    3px 18px 3px 18px;
+  --petal-l:  3px 34px 3px 34px;
 }
 
 /* ── Reset ────────────────────────────────────────────── */
@@ -82,7 +85,7 @@ input, textarea, select { font-family: inherit; }
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   font-family: var(--font-b); font-weight: 600;
   font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
-  border-radius: 0; transition: background var(--trans), color var(--trans), border-color var(--trans);
+  border-radius: var(--petal); transition: background var(--trans), color var(--trans), border-color var(--trans), border-radius .45s var(--ease);
   cursor: pointer; white-space: nowrap; border: 1px solid transparent;
 }
 .btn-md { padding: 13px 28px; }
@@ -91,14 +94,21 @@ input, textarea, select { font-family: inherit; }
 
 .btn-primary   { background: var(--obsidian); color: var(--ivory-100); border-color: var(--obsidian); }
 .btn-primary:hover { background: #2a2a2a; border-color: #2a2a2a; }
-.btn-outline   { background: transparent; color: var(--obsidian); border-color: var(--obsidian); }
-.btn-outline:hover { background: var(--obsidian); color: var(--ivory-100); }
+.btn-outline   { background: rgba(155,27,48,.07); color: var(--crimson); border-color: rgba(155,27,48,.38); }
+.btn-outline:hover { background: var(--crimson); color: #fff; }
 .btn-accent    { background: var(--crimson); color: #fff; border-color: var(--crimson); }
 .btn-accent:hover { background: #7d1526; border-color: #7d1526; }
 .btn-inverse   { background: var(--ivory-100); color: var(--obsidian); border-color: var(--ivory-100); }
 .btn-inverse:hover { background: var(--ivory-400); }
-.btn-inv-out   { background: transparent; color: var(--ivory-100); border-color: rgba(255,255,255,.4); }
-.btn-inv-out:hover { border-color: var(--ivory-100); }
+.btn-inv-out   { background: rgba(253,250,245,.10); color: var(--ivory-100); border-color: rgba(253,250,245,.34); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.btn-inv-out:hover { background: rgba(253,250,245,.22); border-color: var(--ivory-100); }
+.btn:hover { border-radius: 18px 3px 18px 3px; }
+.btn:focus-visible, .lnk:focus-visible { outline: 2px solid var(--dorado); outline-offset: 3px; }
+
+/* Enllaç d'acció: per quan un botó seria massa */
+.lnk { display: inline-block; align-self: flex-start; font-weight: 600; font-size: .9375rem; padding: 6px 0; border-bottom: 1px solid currentColor; }
+.lnk::after { content: '→'; display: inline-block; margin-left: 8px; transition: transform .35s var(--ease); }
+.lnk:hover::after, a:hover > .lnk::after { transform: translateX(6px); }
 
 /* ── Nav ──────────────────────────────────────────────── */
 .nav {
@@ -153,6 +163,8 @@ input, textarea, select { font-family: inherit; }
 .lang-btn.active { color: var(--ivory-100); border-color: rgba(255,255,255,.3); }
 
 .nav-cta { margin-left: 8px; }
+.nav .nav-cta { background: rgba(253,250,245,.12); color: var(--ivory-100); border-color: rgba(253,250,245,.38); }
+.nav .nav-cta:hover { background: var(--ivory-100); color: var(--obsidian); }
 
 .nav-burger {
   display: none; flex-direction: column; gap: 5px;
@@ -465,10 +477,10 @@ input, textarea, select { font-family: inherit; }
   .blog-grid     { grid-template-columns: repeat(2, 1fr); }
   .grid-3        { grid-template-columns: repeat(2, 1fr); }
 }
-/* Menú: amb 7 enllaços no hi cap per sota de 1200 px */
+/* Menú: per sota de 1100 px passa a desplegable */
 .nav-link { white-space: nowrap; }
 @media (max-width: 1320px) { .nav-links { gap: 18px; } .nav-inner { gap: 20px; } }
-@media (max-width: 1200px) {
+@media (max-width: 1100px) {
   .nav-links  { display: none; }
   .nav-burger { display: flex; }
   .nav-cta    { display: none; }
@@ -1002,3 +1014,21 @@ iframe, video { cursor: auto; }
 .nx-credit::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -3px; border-radius: 3px; background: url(../assets/nexmetis-nm.webp) center / cover no-repeat; filter: grayscale(1); opacity: .85; transition: filter .2s ease, opacity .2s ease; }
 .nx-credit:hover::before, .nx-credit:focus-within::before { filter: none; opacity: 1; }
 
+/* ── Targetes amb la forma de pètal ───────────────────── */
+.svc-card, .card, .tardeo-card, .artista-card__photo, .evento-hero__photo, .hover-video, .show-table-wrap { border-radius: var(--petal-l); }
+.svc-card, .card { overflow: hidden; }
+.svc-card { color: var(--obsidian); }
+.svc-card .svc-desc { color: var(--humo); }
+.svc-card .lnk { margin-top: auto; color: var(--crimson); }
+.svc-card--dark, .svc-card--dark .svc-title { color: var(--ivory-100); }
+.svc-card--dark .svc-desc { color: var(--humo-100); }
+.svc-card--dark .lnk { color: var(--ivory-100); }
+.svc-card .svc-title { margin-top: 42px; }
+
+/* ── Franja CTA: castanyoles translúcides de fons ─────── */
+.cta-strip { position: relative; overflow: hidden; isolation: isolate; }
+.cta-strip::before { content: ''; position: absolute; z-index: -1; inset: 0 0 0 auto; width: min(56%, 820px);
+  background: url(../assets/photos/castanuelas.jpg) 50% 36% / cover no-repeat; opacity: .5;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 75%); mask-image: linear-gradient(to right, transparent 0, #000 75%); }
+@media (max-width: 768px) { .cta-strip::before { width: 100%; opacity: .26; } }
+.cta-strip p { max-width: 52ch; margin-left: auto; margin-right: auto; opacity: 1; }

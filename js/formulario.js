@@ -27,6 +27,13 @@ const FEB_WA    = '34662432855';
     const sel = form.querySelector('[name="servicio"]');
     if (serv && sel && [...sel.options].some(o => o.value === serv)) sel.value = serv;
 
+    /* Botons d'ocasió (eventos.html): trien el tipus i porten al formulari */
+    document.querySelectorAll('[data-tipo]').forEach(b => b.addEventListener('click', () => {
+      const tipo = form.querySelector('[name="tipo"]');
+      if (tipo) tipo.value = b.dataset.tipo;
+      setTimeout(() => form.elements.nombre.focus({ preventScroll: true }), 700);
+    }));
+
     /* El correu el llegeix l'equip: les etiquetes van sempre en castellà */
     const dades = () => [...form.elements]
       .filter(el => el.name && el.name[0] !== '_' && el.value.trim())

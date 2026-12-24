@@ -465,6 +465,14 @@ input, textarea, select { font-family: inherit; }
   .blog-grid     { grid-template-columns: repeat(2, 1fr); }
   .grid-3        { grid-template-columns: repeat(2, 1fr); }
 }
+/* Menú: amb 7 enllaços no hi cap per sota de 1200 px */
+.nav-link { white-space: nowrap; }
+@media (max-width: 1320px) { .nav-links { gap: 18px; } .nav-inner { gap: 20px; } }
+@media (max-width: 1200px) {
+  .nav-links  { display: none; }
+  .nav-burger { display: flex; }
+  .nav-cta    { display: none; }
+}
 @media (max-width: 768px) {
   .hero-img { width: 100%; opacity: .35; }
   .hero-overlay { background: linear-gradient(to top, rgba(10,10,10,1) 0%, rgba(10,10,10,.5) 50%, rgba(10,10,10,.2) 100%); }

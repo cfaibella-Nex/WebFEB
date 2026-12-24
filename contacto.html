@@ -50,6 +50,7 @@
   </script>
   <link rel="icon" href="assets/logo.jpg">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/privados.css">
 </head>
 <body>
 
@@ -77,47 +78,16 @@
         <div class="section-label">Escríbenos</div>
         <h2 class="section-title" style="font-size:clamp(1.75rem,3vw,2.25rem);margin-bottom:28px">¿En qué podemos ayudarte?</h2>
 
-        <!-- NOTA: Configura el formulario con tu servicio preferido.
-             Opciones: Formspree (formspree.io), IONOS WebApps, o mailto:
-             Reemplaza action="#" con tu endpoint. -->
-        <form class="form" action="https://formspree.io/f/XXXXXXXX" method="POST">
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="nombre">Nombre *</label>
-              <input class="form-input" type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="email">Email *</label>
-              <input class="form-input" type="email" id="email" name="email" required placeholder="tu@email.com">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="telefono">Teléfono</label>
-              <input class="form-input" type="tel" id="telefono" name="telefono" placeholder="+34 6XX XXX XXX">
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="servicio">Servicio de interés</label>
-              <select class="form-select" id="servicio" name="servicio">
-                <option value="">Selecciona...</option>
-                <option value="tablao">Tablao Flamenco</option>
-                <option value="talleres">Talleres</option>
-                <option value="clases">Clases de baile</option>
-                <option value="fiesta">Fiesta / Evento privado</option>
-                <option value="otro">Otro</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="fecha">Fecha aproximada</label>
-            <input class="form-input" type="text" id="fecha" name="fecha" placeholder="Ej: 15 de marzo de 2026">
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="mensaje">Mensaje *</label>
-            <textarea class="form-textarea" id="mensaje" name="mensaje" required placeholder="Cuéntanos qué buscas: número de personas, nivel, necesidades especiales..."></textarea>
-          </div>
-          <p class="form-note">* Campos obligatorios. Respondemos en menos de 24 horas.</p>
-          <button type="submit" class="btn btn-lg btn-primary" style="margin-top:8px">Enviar mensaje</button>
+        <!-- L'enviament es gestiona a js/formulario.js -->
+        <form class="form" data-feb-form data-asunto="Contacto web" action="mailto:info@flamencoeventsbarcelona.com" method="post" enctype="text/plain">
+          <div class="form-row"><div class="form-group"><label class="form-label" data-i18n="fm.nombre" for="nombre">Nombre *</label><input class="form-input" type="text" id="nombre" name="nombre" required autocomplete="name"></div><div class="form-group"><label class="form-label" data-i18n="fm.email" for="email">Email *</label><input class="form-input" type="email" id="email" name="email" required autocomplete="email"></div></div>
+          <div class="form-row"><div class="form-group"><label class="form-label" data-i18n="fm.tel" for="telefono">Teléfono</label><input class="form-input" type="tel" id="telefono" name="telefono" autocomplete="tel"></div><div class="form-group"><label class="form-label" data-i18n="fm.serv" for="servicio">Servicio de interés</label><select class="form-select" id="servicio" name="servicio"><option data-i18n="fm.elige" value="">Selecciona...</option><option data-i18n="fm.v1" value="tablao">Tablao Flamenco</option><option data-i18n="fm.v2" value="talleres">Talleres</option><option data-i18n="fm.v3" value="clases">Clases de baile</option><option data-i18n="fm.v4" value="privado">Evento privado</option><option data-i18n="fm.t6" value="otro">Otro</option></select></div></div>
+          <div class="form-group"><label class="form-label" data-i18n="fm.fecha" for="fecha">Fecha aproximada</label><input class="form-input" type="text" id="fecha" name="fecha"></div>
+          <div class="form-group"><label class="form-label" data-i18n="fm.msg" for="mensaje">Mensaje *</label><textarea class="form-textarea" id="mensaje" name="mensaje" required></textarea></div>
+          <input type="text" name="_gotcha" class="fm-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="form-note" data-i18n="fm.nota">* Campos obligatorios. Usaremos tus datos solo para responder a tu solicitud.</p>
+          <button type="submit" class="btn btn-lg btn-accent fm-submit"><span data-i18n="fm.enviar">Enviar solicitud</span></button>
+          <div class="fm-status" role="status" aria-live="polite" hidden></div>
         </form>
       </div>
 
@@ -188,5 +158,6 @@
 
 <div id="footer-placeholder"></div>
 <script src="js/main.js"></script>
+<script src="js/formulario.js"></script>
 </body>
 </html>

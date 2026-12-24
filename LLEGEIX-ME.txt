@@ -1,35 +1,30 @@
-WEBFEB — PEGAT SEO v1
-24/12/2026 · substitueix el LLEGEIX-ME anterior (auditoria 28/08)
+WEBFEB — EVENTOS PRIVADOS I TALLERES · 25/12/2026
 
-COM APLICAR-HO
-1. Arrossega tot el contingut del ZIP a la carpeta del repo WebFEB.
-2. Commit i push des de GitHub Desktop. No cal esborrar res.
-3. Quan estigui publicat (2-3 min):
-   - Comprova https://www.flamencoeventsbarcelona.com/sitemap.xml i /robots.txt
-   - Search Console > Sitemaps > afegeix "sitemap.xml"
-   - Test de resultats enriquits (search.google.com/test/rich-results)
-     amb la home i tablao.html
+COM PUBLICAR: commit i push des de GitHub Desktop. No cal esborrar res.
 
-QUÈ CANVIA (8 HTML + 2 fitxers nous)
-- Canonical absolut (www) a totes les pàgines.
-- Meta robots: index, follow a totes; blog.html amb noindex, follow
-  (és una plantilla buida i no està enllaçada enlloc).
-- OpenGraph complet + Twitter card a les 8 pàgines (abans 2 de 8).
-  Imatges reals de cada secció; s'ha tret el og:locale:alternate
-  d'eventos perquè CA/EN no tenen URL pròpia.
-- Dades estructurades (bloc id="seo-ld"):
-    index     Organization + WebSite
-    tablao    PerformingArtsTheater (Aribau 230) + BreadcrumbList
-    talleres  Service + BreadcrumbList
-    contacto  ContactPage + BreadcrumbList
-    clases, eventos, galeria  BreadcrumbList
-  El node del tablao d'eventos.html comparteix @id amb el de tablao.html.
-  Els Event concrets ja els genera js/proximas-fechas.js des del booking.
-- sitemap.xml (7 URL indexables, sense blog) i robots.txt.
+FORMULARI (1 pas pendent)
+1. Entra a formspree.io amb el compte de NexSocial i crea un formulari nou
+   "FEB" amb destí info@flamencoeventsbarcelona.com. Formspree demana
+   confirmar aquest correu: ho ha de fer qui el llegeixi.
+2. Copia l'adreça (https://formspree.io/f/xxxxxxxx) i enganxa-la a
+   js/formulario.js, línia FEB_FORM_ENDPOINT.
+Fins llavors, el formulari obre el correu de la persona amb tot escrit
+i ofereix enviar-ho per WhatsApp.
 
-PENDENT (decisions de negoci)
-⚑ [VERIFICAR] Horaris del tablao i xarxes socials pròpies de FEB
-  (Instagram...) per afegir openingHours i sameAs.
-⚑ Català i anglès amb URL pròpies (/ca/, /en/) + hreflang: segona fase.
-⚑ Si mai s'activa el blog: treure el noindex i afegir-lo al sitemap.
-⚑ El subdomini booking queda fora d'aquest pegat.
+VIDEO DE LES ESCALES
+Guardar-lo a assets/videos/evento-privado.mp4 i seguir la nota que hi ha
+al principi d'eventos-privados.html.
+
+NOU
+- eventos-privados.html, css/privados.css, js/formulario.js
+CANVIAT
+- index (franja d'eventos privados), talleres (refeta, 3 idiomes),
+  contacto (formulari), galeria (+6 fotos, +2 vídeos), menú i peu, sitemap
+- Fotos de capçalera que faltaven: tablao, clases i talleres
+NO S'HA TOCAT
+- tablao.html, eventos.html, js/proximas-fechas.js ni res del booking
+
+PENDENT
+[VERIFICAR] Permís per publicar la foto del quartet i original sense retocar
+[VERIFICAR] "500+ eventos al año" de la home
+[VERIFICAR] Política de privacitat: l'enllaç del peu no porta enlloc

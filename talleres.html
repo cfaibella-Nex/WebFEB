@@ -52,135 +52,50 @@
   </script>
   <link rel="icon" href="assets/logo.jpg">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/privados.css">
 </head>
 <body>
-
 <div id="nav-placeholder"></div>
 
-<!-- Hero -->
 <section class="hero hero-inner">
   <div class="hero-bg"></div>
-  <div class="hero-img"><img src="assets/photos/hero-talleres.jpg" alt="Taller de flamenco" loading="eager"></div>
+  <div class="hero-img"><img src="assets/photos/hero-talleres.jpg" alt="Bailaora en movimiento con bata de cola" loading="eager"></div>
   <div class="hero-overlay"></div>
   <div class="hero-pattern"></div>
   <div class="hero-body">
-    <div class="breadcrumb"><a href="index.html">Inicio</a><span>›</span>Talleres</div>
-    <div class="hero-eyebrow">Formación · Grupos · Empresas</div>
-    <h1 class="hero-title">Talleres de<br>Flamenco</h1>
-    <p class="hero-sub">Para todos los niveles y contextos</p>
-    <div class="hero-actions">
-      <a href="contacto.html" class="btn btn-lg btn-inverse">Solicitar taller</a>
-    </div>
+    <div class="breadcrumb"><a href="index.html" data-i18n="nav.inicio">Inicio</a><span>›</span><span data-i18n="nav.talleres">Talleres</span></div>
+    <div class="hero-eyebrow" data-i18n="tl.eyebrow">Empresas · Centros · Grupos</div>
+    <h1 class="hero-title" data-i18n="tl.title">Talleres de Flamenco</h1>
+    <p class="hero-sub" data-i18n="tl.sub">Tu equipo, bailando en una hora</p>
+    <div class="hero-actions"><a class="btn btn-lg btn-inverse" data-i18n="tl.cta" href="contacto.html?servicio=talleres">Solicitar taller</a></div>
   </div>
 </section>
 
-<!-- Intro -->
-<section class="section section--white">
-  <div class="section-inner max-900">
-    <div class="section-label">Sobre los talleres</div>
-    <h2 class="section-title">El flamenco llega a tu espacio</h2>
-    <p style="font-size:1.0625rem;line-height:1.8;color:#4A4440;margin-bottom:14px">Ofrecemos talleres de flamenco a medida para grupos de todo tipo: empresas, escuelas, centros culturales, peñas flamencas, asociaciones y particulares. Nos adaptamos a tu espacio, nivel y objetivo.</p>
-    <p style="line-height:1.8;color:#6B6560">Nuestros talleres combinan la teoría, la práctica y el disfrute. No hace falta experiencia previa — solo ganas de descubrir el flamenco desde dentro.</p>
-  </div>
-</section>
-
-<!-- Tipos de taller -->
 <section class="section section--pale">
   <div class="section-inner">
-    <div class="section-label">Modalidades</div>
-    <h2 class="section-title">Tipos de taller</h2>
-    <div class="grid-3">
-      <div class="card fade-up">
-        <div class="card-img photo-slot"><img src="assets/photos/talleres-1.jpg" alt="Taller empresa" loading="lazy"></div>
-        <div class="card-body">
-          <div class="card-meta t-crimson">Team building</div>
-          <div class="card-title">Talleres de empresa</div>
-          <p class="card-desc">Una actividad diferente y memorable para tu equipo. El flamenco como herramienta de cohesión, creatividad y disfrute colectivo.</p>
-          <a href="contacto.html" class="btn btn-sm btn-outline mt-sm">Solicitar presupuesto</a>
-        </div>
-      </div>
-      <div class="card fade-up">
-        <div class="card-img photo-slot"><img src="assets/photos/talleres-2.jpg" alt="Taller centro cultural" loading="lazy"></div>
-        <div class="card-body">
-          <div class="card-meta t-crimson">Cultura</div>
-          <div class="card-title">Centros &amp; entidades</div>
-          <p class="card-desc">Talleres para equipamientos públicos, centros cívicos, bibliotecas, asociaciones de vecinos y centros culturales municipales.</p>
-          <a href="contacto.html" class="btn btn-sm btn-outline mt-sm">Saber más</a>
-        </div>
-      </div>
-      <div class="card fade-up">
-        <div class="card-img photo-slot"><img src="assets/photos/talleres-3.jpg" alt="Taller flamenco grupo privado" loading="lazy"></div>
-        <div class="card-body">
-          <div class="card-meta t-crimson">Privado</div>
-          <div class="card-title">Grupos privados</div>
-          <p class="card-desc">Para despedidas de soltera, cumpleaños, grupos de amigos o cualquier celebración que quieras hacer especial con el flamenco.</p>
-          <a href="contacto.html" class="btn btn-sm btn-outline mt-sm">Reservar</a>
-        </div>
-      </div>
+    <div class="tl-intro"><h2 class="section-title" data-i18n="tl.i_title">El flamenco llega a tu espacio</h2><div><p data-i18n="tl.i_1">Talleres a medida para empresas, escuelas, centros culturales, asociaciones y grupos privados. Nos adaptamos a tu espacio, a tu nivel y a lo que buscas.</p><p data-i18n="tl.i_2">No hace falta experiencia: palmas, compás y los primeros pasos, con profesores que también suben al escenario.</p></div></div>
+    <div class="tl-cards">
+      <article class="card tl-card tl-card--main fade-up"><div class="card-img photo-slot"><img src="assets/photos/talleres-1.jpg" alt="Taller de flamenco para empresas" loading="lazy"></div><div class="card-body"><div class="card-meta t-crimson" data-i18n="tl.c1_k">Team building</div><h3 class="card-title" data-i18n="tl.c1_t">Talleres de empresa</h3><p class="card-desc" data-i18n="tl.c1_d">Una actividad diferente para tu equipo: escuchar, coordinarse y reírse juntos. Puedes rematarla con una actuación en directo de nuestros artistas.</p><a class="btn btn-sm btn-accent mt-sm" data-i18n="tl.c1_b" href="contacto.html?servicio=talleres">Pedir presupuesto</a></div></article>
+      <article class="card tl-card  fade-up"><div class="card-img photo-slot"><img src="assets/photos/talleres-2.jpg" alt="Taller de flamenco en un centro cultural" loading="lazy"></div><div class="card-body"><div class="card-meta t-crimson" data-i18n="tl.c2_k">Cultura</div><h3 class="card-title" data-i18n="tl.c2_t">Centros y entidades</h3><p class="card-desc" data-i18n="tl.c2_d">Centros cívicos, bibliotecas, asociaciones de vecinos y centros culturales municipales.</p><a class="btn btn-sm btn-outline mt-sm" data-i18n="tl.cb" href="contacto.html?servicio=talleres">Consultar</a></div></article>
+      <article class="card tl-card  fade-up"><div class="card-img photo-slot"><img src="assets/photos/talleres-3.jpg" alt="Taller de flamenco para un grupo privado" loading="lazy"></div><div class="card-body"><div class="card-meta t-crimson" data-i18n="tl.c3_k">Privado</div><h3 class="card-title" data-i18n="tl.c3_t">Grupos privados</h3><p class="card-desc" data-i18n="tl.c3_d">Despedidas, cumpleaños y grupos de amigos que quieren hacer algo distinto.</p><a class="btn btn-sm btn-outline mt-sm" data-i18n="tl.cb" href="contacto.html?servicio=talleres">Consultar</a></div></article>
     </div>
   </div>
 </section>
 
-<!-- Cómo funciona -->
 <section class="section section--dark">
   <div class="section-inner">
-    <div class="section-label">Metodología</div>
-    <h2 class="section-title">Cómo funciona</h2>
-    <div class="grid-3" style="margin-top:40px">
-      <div class="fade-up">
-        <div style="font-family:'Bodoni Moda',serif;font-size:3.5rem;font-weight:700;color:rgba(255,255,255,.08);line-height:1;margin-bottom:16px">01</div>
-        <div style="font-family:'Bodoni Moda',serif;font-size:1.3rem;font-weight:700;color:#FDFAF5;margin-bottom:10px">Nos contactas</div>
-        <p style="font-size:.9rem;color:#9B9189;line-height:1.75">Cuéntanos qué buscas: número de participantes, nivel, espacio disponible, fecha y cualquier necesidad especial.</p>
-      </div>
-      <div class="fade-up">
-        <div style="font-family:'Bodoni Moda',serif;font-size:3.5rem;font-weight:700;color:rgba(255,255,255,.08);line-height:1;margin-bottom:16px">02</div>
-        <div style="font-family:'Bodoni Moda',serif;font-size:1.3rem;font-weight:700;color:#FDFAF5;margin-bottom:10px">Diseñamos el taller</div>
-        <p style="font-size:.9rem;color:#9B9189;line-height:1.75">Preparamos una propuesta a medida: duración, contenidos, número de profesores y recursos necesarios.</p>
-      </div>
-      <div class="fade-up">
-        <div style="font-family:'Bodoni Moda',serif;font-size:3.5rem;font-weight:700;color:rgba(255,255,255,.08);line-height:1;margin-bottom:16px">03</div>
-        <div style="font-family:'Bodoni Moda',serif;font-size:1.3rem;font-weight:700;color:#FDFAF5;margin-bottom:10px">¡Flamenco!</div>
-        <p style="font-size:.9rem;color:#9B9189;line-height:1.75">Nuestros profesores van a tu espacio o al nuestro. Solo hay que llegar con ganas de disfrutar.</p>
-      </div>
-    </div>
+    <h2 class="section-title" data-i18n="tl.s_title">Cómo funciona</h2>
+    <ol class="pv-steps pv-steps--row"><li><strong data-i18n="tl.s1_t">Nos contactas</strong><span data-i18n="tl.s1_d">Cuéntanos cuántos sois, el nivel, el espacio y la fecha.</span></li><li><strong data-i18n="tl.s2_t">Diseñamos el taller</strong><span data-i18n="tl.s2_d">Te proponemos duración, contenido y número de profesores.</span></li><li><strong data-i18n="tl.s3_t">¡Flamenco!</strong><span data-i18n="tl.s3_d">Vamos a tu espacio o venís al nuestro. Solo hay que traer ganas.</span></li></ol>
   </div>
 </section>
 
-<!-- Info práctica -->
 <section class="section section--white">
-  <div class="section-inner">
-    <div class="grid-2">
-      <div>
-        <div class="section-label">Información práctica</div>
-        <h2 class="section-title">Detalles del taller</h2>
-        <div style="display:flex;flex-direction:column;gap:16px;margin-top:28px">
-          <div style="display:flex;gap:20px;align-items:flex-start;padding:16px;border:1px solid #EBE3D2">
-            <div style="font-family:'Bodoni Moda',serif;font-size:1.75rem;font-weight:700;min-width:48px;color:#9B1B30">⏱</div>
-            <div><div style="font-weight:600;margin-bottom:4px">Duración</div><div style="color:#6B6560;font-size:.9rem">De 1h a 4h según el formato. Talleres intensivos de un día completo disponibles.</div></div>
-          </div>
-          <div style="display:flex;gap:20px;align-items:flex-start;padding:16px;border:1px solid #EBE3D2">
-            <div style="font-family:'Bodoni Moda',serif;font-size:1.75rem;font-weight:700;min-width:48px;color:#9B1B30">👥</div>
-            <div><div style="font-weight:600;margin-bottom:4px">Grupos</div><div style="color:#6B6560;font-size:.9rem">Mínimo 6 personas, sin máximo. Adaptamos el número de profesores al grupo.</div></div>
-          </div>
-          <div style="display:flex;gap:20px;align-items:flex-start;padding:16px;border:1px solid #EBE3D2">
-            <div style="font-family:'Bodoni Moda',serif;font-size:1.75rem;font-weight:700;min-width:48px;color:#9B1B30">📍</div>
-            <div><div style="font-weight:600;margin-bottom:4px">Ubicación</div><div style="color:#6B6560;font-size:.9rem">En tus instalaciones o en nuestro espacio en Barcelona. También disponemos de salas de ensayo.</div></div>
-          </div>
-          <div style="display:flex;gap:20px;align-items:flex-start;padding:16px;border:1px solid #EBE3D2">
-            <div style="font-family:'Bodoni Moda',serif;font-size:1.75rem;font-weight:700;min-width:48px;color:#9B1B30">🌍</div>
-            <div><div style="font-weight:600;margin-bottom:4px">Idiomas</div><div style="color:#6B6560;font-size:.9rem">Español, catalán e inglés. También disponemos de profesores con otros idiomas.</div></div>
-          </div>
-        </div>
-      </div>
-      <div style="display:flex;flex-direction:column;justify-content:center;gap:20px">
-        <div style="background:#0A0A0A;padding:32px;color:#F3EDE0">
-          <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#C49A3C;margin-bottom:14px">Solicita tu taller</div>
-          <p style="font-family:'Bodoni Moda',serif;font-size:1.4rem;font-weight:700;line-height:1.3;margin-bottom:12px">Cuéntanos qué necesitas y te enviamos propuesta</p>
-          <p style="color:#9B9189;font-size:.875rem;line-height:1.7;margin-bottom:24px">Sin compromiso. Respuesta en 24h.</p>
-          <a href="contacto.html" class="btn btn-md btn-inverse">Solicitar presupuesto</a>
-        </div>
-      </div>
+  <div class="section-inner grid-2" style="align-items:start">
+    <div>
+      <h2 class="section-title" data-i18n="tl.d_title">Detalles del taller</h2>
+      <dl class="tl-dl"><div><dt data-i18n="tl.d1_t">Duración</dt><dd data-i18n="tl.d1_d">De 1 a 4 horas según el formato. También intensivos de un día completo.</dd></div><div><dt data-i18n="tl.d2_t">Grupos</dt><dd data-i18n="tl.d2_d">Mínimo 6 personas, sin máximo. Adaptamos el número de profesores.</dd></div><div><dt data-i18n="tl.d3_t">Ubicación</dt><dd data-i18n="tl.d3_d">En tus instalaciones o en nuestro espacio en Barcelona.</dd></div><div><dt data-i18n="tl.d4_t">Idiomas</dt><dd data-i18n="tl.d4_d">Español, catalán e inglés.</dd></div></dl>
     </div>
+    <div class="tl-ask"><p data-i18n="tl.f_title">Cuéntanos qué necesitas y te enviamos una propuesta</p><a class="btn btn-md btn-inverse" data-i18n="tl.cta" href="contacto.html?servicio=talleres">Solicitar taller</a></div>
   </div>
 </section>
 

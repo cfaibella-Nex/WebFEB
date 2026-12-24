@@ -155,11 +155,55 @@
 @media (max-width: 720px) { .tb-vid .eventos-videos { grid-template-columns: 1fr 1fr; gap: 12px; } }
 
 /* ── Fiestas ── */
-.fs-head { background: var(--obsidian); padding: calc(var(--nav-h) + 56px) var(--pad-x) 56px; }
-.fs-head .section-inner { display: flex; align-items: center; gap: clamp(20px, 4vw, 52px); }
-.fs-head img { width: clamp(84px, 13vw, 150px); height: auto; }
-.fs-head .hero-title { font-size: clamp(2.3rem, 6vw, 5rem); margin-bottom: 10px; }
-.fs-head .hero-sub { margin: 0; }
 .fs-priv { text-align: center; }
 .fs-priv p { font-family: var(--font-d); font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.3rem); margin-bottom: 14px; }
 .fs-priv .lnk { color: var(--crimson); }
+.fs-logo { width: clamp(76px, 9vw, 110px); height: auto; margin-bottom: 20px; }
+.fs-hero .hero-title { max-width: 9ch; }
+.fs-pas { background: #111; color: var(--ivory-100); padding: 34px var(--pad-x); display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 6px 24px; }
+.fs-pas p { font-family: var(--font-d); font-size: 1.25rem; }
+
+/* ── Paret de cartells: dues tires que llisquen en sentit contrari ── */
+.wall { background: var(--ivory-400); padding: var(--sec-y) 0 calc(var(--sec-y) + 10px); overflow: hidden; }
+.wall .section-inner { padding: 0 var(--pad-x); }
+.wall__row { display: flex; width: max-content; margin-top: 34px; animation: wall 80s linear infinite; }
+.wall__row--rev { animation-direction: reverse; animation-duration: 95s; margin-top: 26px; }
+.wall:hover .wall__row { animation-play-state: paused; }
+.wall__set { display: flex; gap: 22px; padding-right: 22px; }
+.wall__set img { height: clamp(240px, 25vw, 440px); width: auto; max-width: none; box-shadow: 0 10px 26px rgba(40,16,10,.24); transition: transform .5s var(--ease); }
+.wall__set img:nth-child(3n+1) { transform: rotate(-1.6deg); }
+.wall__set img:nth-child(3n) { transform: rotate(1.4deg) translateY(6px); }
+.wall__set img:hover { transform: scale(1.05); position: relative; z-index: 1; }
+@keyframes wall { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .wall__row { animation: none; width: auto; overflow-x: auto; } .wall__set[aria-hidden] { display: none; } }
+
+/* ── Cartells sobre imatge difuminada: ambient sí, cares del públic no ── */
+.pv-band__img--fan { position: relative; overflow: hidden; display: grid; place-items: center; }
+.pv-band__img--fan > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fan { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center; width: 100%; padding: 40px 0; }
+.pv-band__img .fan img { position: relative; width: clamp(110px, 17vw, 270px); height: auto; flex: none; object-fit: contain; transform: none; box-shadow: 0 16px 38px rgba(0,0,0,.5); transition: transform .5s var(--ease); }
+.pv-band__img .fan img:nth-child(1) { transform: rotate(-8deg) translate(16%, 5%); }
+.pv-band__img .fan img:nth-child(2) { transform: scale(1.08); z-index: 2; }
+.pv-band__img .fan img:nth-child(3) { transform: rotate(8deg) translate(-16%, 5%); }
+@media (hover: hover) {
+  .pv-band:hover .fan img:nth-child(1) { transform: rotate(-11deg) translate(6%, 4%); }
+  .pv-band:hover .fan img:nth-child(2) { transform: scale(1.1); }
+  .pv-band:hover .fan img:nth-child(3) { transform: rotate(11deg) translate(-6%, 4%); }
+}
+@media (max-width: 900px) { .pv-band__img .fan img { width: 34%; } }
+@media (prefers-reduced-motion: reduce) { .pv-band__img .fan img { transition: none; } }
+
+/* ── Botó de música ── */
+.snd { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; padding: 10px 2px; min-height: 44px; background: none; border: 0; color: var(--ivory-100); font: 600 .92rem/1 var(--font-b, inherit); cursor: pointer; }
+.snd span { border-bottom: 1px solid currentColor; padding-bottom: 5px; }
+.snd:focus-visible { outline: 2px solid var(--ivory-100); outline-offset: 4px; }
+.snd__eq { display: flex; align-items: flex-end; gap: 3px; height: 18px; }
+.snd__eq b { width: 3px; height: 100%; background: currentColor; transform: scaleY(.35); transform-origin: bottom; }
+.snd__eq b:nth-child(2) { transform: scaleY(.8); }
+.snd.is-on .snd__eq b { animation: snd .9s ease-in-out infinite alternate; }
+.snd.is-on .snd__eq b:nth-child(2) { animation-duration: .6s; }
+.snd.is-on .snd__eq b:nth-child(3) { animation-duration: .75s; }
+@keyframes snd { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+.pv-live__video .snd { position: absolute; z-index: 3; left: 16px; bottom: 16px; margin: 0; padding: 0 18px; background: rgba(10,10,10,.62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-radius: 3px 14px 3px 14px; }
+.pv-live__video .snd span { border: 0; padding: 0; }
+@media (prefers-reduced-motion: reduce) { .snd.is-on .snd__eq b { animation: none; } }

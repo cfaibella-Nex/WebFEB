@@ -96,7 +96,9 @@ const i18n = {
     "pv.o3": "Un cumpleaños o fiesta privada",
     "pv.o4": "Un hotel, restaurante o espacio",
     "pv.v_title": "Así se vive de cerca",
-    "pv.v_desc": "Vídeo real de una cena privada, con nuestros artistas entre las mesas.",
+    "pv.v_desc": "Vídeo real de un evento privado, con nuestras bailaoras en plena actuación.",
+    "snd.on": "Escuchar música",
+    "snd.off": "Parar música",
     "pv.v_cue": "Ver el vídeo",
     "pv.s1_t": "Nos cuentas tu evento",
     "pv.s1_d": "Fecha, lugar, número de invitados y qué ambiente buscas.",
@@ -189,6 +191,10 @@ const i18n = {
     "fs.sub": "Los tardeos de Los Claveles, en Barcelona y Granollers",
     "fs.priv": "¿Quieres una fiesta solo para los tuyos?",
     "pv.taller": "Ver los talleres para grupos",
+    "fs.desc": "Sevillanas, rumba y mucha gente con ganas de bailar. Ven en pareja, con amigos o por tu cuenta.",
+    "fs.wall_t": "Más de 20 fiestas, y seguimos bailando",
+    "fs.wall_s": "Carteles de ediciones anteriores",
+    "fs.busca": "¿Buscas los tardeos de Los Claveles?",
     'footer.services': 'Servicios',
     'footer.company':  'Compañía',
     'footer.contact':  'Contacto',
@@ -310,7 +316,9 @@ const i18n = {
     "pv.o3": "Un aniversari o festa privada",
     "pv.o4": "Un hotel, restaurant o espai",
     "pv.v_title": "Així es viu de prop",
-    "pv.v_desc": "Vídeo real d’un sopar privat, amb els nostres artistes entre les taules.",
+    "pv.v_desc": "Vídeo real d’un esdeveniment privat, amb les nostres ballaores en plena actuació.",
+    "snd.on": "Escoltar música",
+    "snd.off": "Aturar música",
     "pv.v_cue": "Veure el vídeo",
     "pv.s1_t": "Ens expliques el teu esdeveniment",
     "pv.s1_d": "Data, lloc, nombre de convidats i quin ambient busques.",
@@ -403,6 +411,10 @@ const i18n = {
     "fs.sub": "Els tardeos de Los Claveles, a Barcelona i Granollers",
     "fs.priv": "Vols una festa només per als teus?",
     "pv.taller": "Veure els tallers per a grups",
+    "fs.desc": "Sevillanes, rumba i molta gent amb ganes de ballar. Vine en parella, amb amics o pel teu compte.",
+    "fs.wall_t": "Més de 20 festes, i continuem ballant",
+    "fs.wall_s": "Cartells d’edicions anteriors",
+    "fs.busca": "Busques els tardeos de Los Claveles?",
     'footer.services': 'Serveis',
     'footer.company':  'Companyia',
     'footer.contact':  'Contacte',
@@ -524,7 +536,9 @@ const i18n = {
     "pv.o3": "A birthday or private party",
     "pv.o4": "A hotel, restaurant or venue",
     "pv.v_title": "What it feels like up close",
-    "pv.v_desc": "Real footage of a private dinner, with our artists among the tables.",
+    "pv.v_desc": "Real footage from a private event, with our dancers mid-performance.",
+    "snd.on": "Play music",
+    "snd.off": "Stop music",
     "pv.v_cue": "Watch the video",
     "pv.s1_t": "Tell us about your event",
     "pv.s1_d": "Date, place, number of guests and the mood you want.",
@@ -617,6 +631,10 @@ const i18n = {
     "fs.sub": "Los Claveles afternoon parties, in Barcelona and Granollers",
     "fs.priv": "Want a party just for your group?",
     "pv.taller": "See our group workshops",
+    "fs.desc": "Sevillanas, rumba and plenty of people ready to dance. Come as a couple, with friends or on your own.",
+    "fs.wall_t": "Over 20 parties, and still dancing",
+    "fs.wall_s": "Posters from past editions",
+    "fs.busca": "Looking for the Los Claveles parties?",
     'footer.services': 'Services',
     'footer.company':  'Company',
     'footer.contact':  'Contact',
@@ -919,6 +937,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCollageVideo();
   initHoverVideo();
   initAutoVideo();
+  initMusica();
   if (lang !== 'es') applyLang(lang);
 });
 
@@ -1328,4 +1347,37 @@ function initAutoVideo() {
       v.play().catch(() => {});
     }, { threshold: 0.25 }).observe(box);
   });
+}
+
+/* ── Música en directe (botó [data-musica]) ──────────────
+   Els navegadors no deixen que soni res sense un clic. Un sol
+   àudio per pàgina, compartit per tots els botons: so gravat al
+   nostre tablao. Para en sortir de la secció o de la pestanya. */
+function initMusica() {
+  const btns = [...document.querySelectorAll('[data-musica]')];
+  if (!btns.length) return;
+  let au = null, on = false;
+  const paint = () => {
+    const t = i18n[localStorage.getItem('feb-lang') || 'es'] || i18n.es;
+    btns.forEach(b => {
+      const k = on ? 'snd.off' : 'snd.on', s = b.querySelector('[data-i18n]');
+      b.classList.toggle('is-on', on);
+      s.setAttribute('data-i18n', k); s.textContent = t[k];
+    });
+  };
+  const stop = () => { on = false; if (au) au.pause(); paint(); };
+  const play = () => {
+    if (!au) { au = new Audio(btns[0].dataset.musica); au.loop = true; au.volume = .85; }
+    au.play().then(() => { on = true; paint(); }).catch(stop);
+  };
+  btns.forEach(b => b.addEventListener('click', () => on ? stop() : play()));
+  document.addEventListener('visibilitychange', () => { if (document.hidden && on) stop(); });
+  if ('IntersectionObserver' in window) {
+    const vis = new Set();
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target));
+      if (!vis.size && on) stop();
+    });
+    new Set(btns.map(b => b.closest('section'))).forEach(s => io.observe(s));
+  }
 }

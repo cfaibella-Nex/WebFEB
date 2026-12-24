@@ -11,20 +11,17 @@ FORMULARI (1 pas pendent)
 Fins llavors, el formulari obre el correu de la persona amb tot escrit
 i ofereix enviar-ho per WhatsApp.
 
-VIDEO DE LES ESCALES
-Guardar-lo a assets/videos/evento-privado.mp4 i seguir la nota que hi ha
-al principi d'eventos-privados.html.
-
-NOU
-- eventos-privados.html, css/privados.css, js/formulario.js
-CANVIAT
-- index (franja d'eventos privados), talleres (refeta, 3 idiomes),
-  contacto (formulari), galeria (+6 fotos, +2 vídeos), menú i peu, sitemap
-- Fotos de capçalera que faltaven: tablao, clases i talleres
-NO S'HA TOCAT
-- tablao.html, eventos.html, js/proximas-fechas.js ni res del booking
+ON ÉS CADA COSA (menú: Inicio, Tablao, Eventos, Clases, Talleres, Galería)
+- tablao.html: dates del booking, programa, preus, vídeos i artistes
+- eventos.html: eventos privados (vídeo, formats, formulari) i tardeos
+- eventos-privados.html: només redirigeix a eventos.html
+- Vídeos nous: assets/videos/evento-privado.mp4 i evento-hotel.mp4
+  (gravats de les històries d'Instagram; sense lloc, client ni so)
+NO S'HA TOCAT: js/proximas-fechas.js ni res del booking
 
 PENDENT
-[VERIFICAR] Permís per publicar la foto del quartet i original sense retocar
+[VERIFICAR] Permís dels artistes i dels espais per publicar foto i vídeos
 [VERIFICAR] "500+ eventos al año" de la home
 [VERIFICAR] Política de privacitat: l'enllaç del peu no porta enlloc
+Originals dels vídeos, si es volen amb so i més qualitat
+Talleres: fotos reals

@@ -60,6 +60,7 @@
   </script>
   <link rel="icon" href="assets/logo.jpg">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/eventos.css">
 </head>
 <body>
 
@@ -72,8 +73,6 @@
   <div class="hero-overlay"></div>
   <div class="hero-pattern"></div>
   <div class="hero-body">
-    <div class="breadcrumb"><a href="index.html">Inicio</a><span>›</span>Tablao</div>
-    <div class="hero-eyebrow">Espectáculo en vivo · Barcelona</div>
     <h1 class="hero-title">Tablao<br>Flamenco</h1>
     <p class="hero-sub">Flamenco puro en un ambiente íntimo</p>
     <div class="hero-actions">
@@ -84,12 +83,78 @@
   </div>
 </section>
 
+<!-- Pròxim passi — dinàmic des del booking (js/proximas-fechas.js, [data-pf-hero]).
+     Versió genèrica: és el que veu Google i el que queda si el booking no
+     respon. NO hi posis dates a mà: es gestionen al gestor del booking. -->
+    <section class="section section--dark evento-hero-section" data-pf-hero>
+        <div class="section-inner">
+            <div class="evento-featured-label" data-pf="label" data-i18n="pf.label_generico">Próximos pases</div>
+            <div class="evento-hero">
+                <!-- Left: info -->
+                <div class="evento-hero__info">
+                    <div class="evento-date-badge fade-up">
+                        <span class="evento-date-badge__day" data-pf="badge-dia">5</span>
+                        <span class="evento-date-badge__month" data-pf="badge-mes" data-i18n="pf.badge_artistas">Artistas</span>
+                        <span class="evento-date-badge__year" data-pf="badge-any" data-i18n="pf.badge_envivo">En vivo</span>
+                    </div>
+
+                    <h2 class="evento-hero__title fade-up">
+                        <em data-pf="fecha" data-i18n="pf.elige">Elige tu fecha</em>
+                    </h2>
+
+                    <p class="evento-hero__desc fade-up" data-i18n="eventos.tablao_desc">Una hora de flamenco puro con cinco artistas de primer nivel. Baile, cante y guitarra a un palmo del público en nuestro tablao íntimo de la zona alta de Barcelona.</p>
+
+                    <div class="evento-pricing fade-up">
+                        <div class="evento-pricing__special" data-pf="precio" hidden></div>
+                        <div class="evento-pricing__note" data-pf="precio-nota" data-i18n="pf.aforo">Aforo reducido · Plazas limitadas</div>
+                        <span class="pf-tag" data-pf="ultimas" hidden></span>
+                    </div>
+
+                    <div class="evento-meta fade-up">
+                        <div class="evento-meta__item" data-pf="hora-item" hidden>
+                            <span class="evento-meta__icon">&#9201;</span>
+                            <div>
+                                <span class="evento-meta__label" data-i18n="eventos.hora_label">Hora</span>
+                                <span class="evento-meta__value" data-pf="hora"></span>
+                            </div>
+                        </div>
+                        <div class="evento-meta__item">
+                            <span class="evento-meta__icon">&#9906;</span>
+                            <div>
+                                <span class="evento-meta__label" data-i18n="eventos.lugar_label">Lugar</span>
+                                <span class="evento-meta__value">C/ Aribau 230</span>
+                            </div>
+                        </div>
+                        <div class="evento-meta__item">
+                            <span class="evento-meta__icon">&#9834;</span>
+                            <div>
+                                <span class="evento-meta__label" data-i18n="eventos.duracion_label">Duración</span>
+                                <span class="evento-meta__value" data-pf="duracion">1 h</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-actions fade-up" style="margin-top:28px">
+                        <a href="https://booking.flamencoeventsbarcelona.com" class="btn btn-lg btn-inverse" data-pf="cta" data-i18n="pf.cta_generico">Ver fechas y reservar</a>
+                    </div>
+                    <div class="pf-otras" data-pf="otras" hidden></div>
+                </div>
+
+                <!-- Right: photo -->
+                <div class="evento-hero__visual fade-up">
+                    <div class="photo-slot evento-hero__photo">
+                        <img src="assets/photos/eventos/Tablao.jpg" alt="Cuadro flamenco en escena">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
 <!-- Intro -->
 <section class="section section--white">
   <div class="section-inner">
     <div class="grid-2">
       <div>
-        <div class="section-label">Qué es el tablao</div>
         <h2 class="section-title">Una experiencia única de flamenco</h2>
         <p style="line-height:1.8;margin-bottom:16px;color:#4A4440">El tablao es la forma más íntima y auténtica de vivir el flamenco. Un escenario de madera, el zapateado que vibra bajo tus pies, el cante que atraviesa el alma y la guitarra que todo lo une.</p>
         <p style="line-height:1.8;color:#6B6560">Nuestros espectáculos reúnen a artistas flamencos de primer nivel para ofrecerte una experiencia que va más allá del espectáculo: es una conexión directa con el arte más profundo de España.</p>
@@ -120,7 +185,6 @@
      no respon. NO hi posis dates a mà. -->
 <section class="section section--dark" id="programa">
   <div class="section-inner">
-    <div class="section-label" data-i18n="pf.prog_label">Próximas fechas</div>
     <h2 class="section-title" data-i18n="pf.prog_title">Programa de espectáculos</h2>
     <p class="section-subtitle" data-i18n="pf.prog_sub">Consulta disponibilidad y reserva tu plaza</p>
     <div class="show-table-wrap">
@@ -150,7 +214,6 @@
 <!-- Precios -->
 <section class="section section--pale">
   <div class="section-inner">
-    <div class="section-label">Tarifas</div>
     <h2 class="section-title">Precios y reservas</h2>
     <div class="grid-3">
       <div class="card">
@@ -185,7 +248,6 @@
 <!-- El show, momento a momento -->
 <section class="section section--dark">
   <div class="section-inner">
-    <div class="section-label">Imágenes</div>
     <h2 class="section-title">En escena</h2>
     <p class="section-subtitle">1 hora · Momentos inolvidables · Cada show es único</p>
 
@@ -234,6 +296,100 @@
     <div class="mt-md text-center"><a href="galeria.html" class="btn btn-md btn-inv-out">Ver galería completa</a></div>
   </div>
 </section>
+
+<!-- Vídeos -->
+    <section class="section section--pale" id="video">
+        <div class="section-inner text-center">
+            <h2 class="section-title" data-i18n="eventos.video_title">Siéntelo antes de vivirlo</h2>
+            <p class="section-subtitle" data-i18n="eventos.video_sub">Flamenco en estado puro</p>
+
+            <style>
+                .eventos-videos { display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:720px; margin:32px auto 0; }
+                .eventos-videos .video-card { position:relative; aspect-ratio:9/16; background:#0a0a0a; border-radius:4px; overflow:hidden; cursor:pointer; }
+                .eventos-videos .video-card > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition: filter .4s ease; }
+                .eventos-videos .video-card:hover > img { filter: brightness(.85); }
+                .eventos-videos .video-card video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:none; background:#000; }
+                .eventos-videos .gal-play { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); transition: transform .25s ease; pointer-events:none; }
+                .eventos-videos .video-card:hover .gal-play { transform: translate(-50%,-50%) scale(1.12); }
+                @media (max-width:720px) { .eventos-videos { grid-template-columns: 1fr; } }
+            </style>
+
+            <div class="eventos-videos">
+                <div class="video-card" onclick="playEventVideoCard(this)">
+                    <img src="assets/photos/eventos/poster-manton-evento.jpg" alt="Bailaora con mantón — Ver vídeo">
+                    <div class="gal-play">
+                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="31" stroke="rgba(255,255,255,.6)" stroke-width="2"/><polygon points="26,20 26,44 46,32" fill="rgba(255,255,255,.9)"/></svg>
+                    </div>
+                    <video playsinline preload="none" controlsList="nodownload" oncontextmenu="return false">
+                        <source src="assets/videos/gal-video_1284.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="video-card" onclick="playEventVideoCard(this)">
+                    <img src="assets/photos/eventos/poster-abanico-evento.jpg" alt="Bailaora con abanico — Ver vídeo">
+                    <div class="gal-play">
+                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="31" stroke="rgba(255,255,255,.6)" stroke-width="2"/><polygon points="26,20 26,44 46,32" fill="rgba(255,255,255,.9)"/></svg>
+                    </div>
+                    <video playsinline preload="none" controlsList="nodownload" oncontextmenu="return false">
+                        <source src="assets/videos/gal-video_1295.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+
+            <script>
+            function playEventVideoCard(card) {
+                var img = card.querySelector('img');
+                var play = card.querySelector('.gal-play');
+                var video = card.querySelector('video');
+                if (img) img.style.display = 'none';
+                if (play) play.style.display = 'none';
+                video.style.display = 'block';
+                video.controls = true;
+                video.play();
+            }
+            </script>
+        </div>
+    </section>
+
+<!-- Artistes -->
+    <section class="section section--white" id="artistas">
+        <div class="section-inner">
+            <h2 class="section-title" data-i18n="eventos.artistas_title">Nuestros artistas</h2>
+            <p class="section-subtitle" data-i18n="eventos.artistas_sub">Algunos de nuestros artistas en escena, hacen que cada tablao sea único</p>
+
+            <div class="artistas-grid">
+                <div class="artista-card fade-up">
+                    <div class="photo-slot artista-card__photo">
+                        <img src="assets/photos/eventos/Isa.jpg" alt="Bailaora en escena">
+                    </div>
+                    <div class="artista-card__role" data-i18n="eventos.baile">Baile</div>
+                </div>
+                <div class="artista-card fade-up">
+                    <div class="photo-slot artista-card__photo">
+                        <img src="assets/photos/eventos/rocio-color.jpg" alt="Bailaora en escena">
+                    </div>
+                    <div class="artista-card__role" data-i18n="eventos.baile">Baile</div>
+                </div>
+                <div class="artista-card fade-up">
+                    <div class="photo-slot artista-card__photo">
+                        <img src="assets/photos/eventos/nito.jpg" alt="Bailaor en escena">
+                    </div>
+                    <div class="artista-card__role" data-i18n="eventos.baile">Baile</div>
+                </div>
+                <div class="artista-card fade-up">
+                    <div class="photo-slot artista-card__photo">
+                        <img src="assets/photos/eventos/cantaora.jpg" alt="Cantaora en escena">
+                    </div>
+                    <div class="artista-card__role" data-i18n="eventos.cante">Cante</div>
+                </div>
+                <div class="artista-card fade-up">
+                    <div class="photo-slot artista-card__photo">
+                        <img src="assets/photos/eventos/cante_y_guitarra.jpg" alt="Guitarrista en escena">
+                    </div>
+                    <div class="artista-card__role" data-i18n="eventos.guitarra">Guitarra</div>
+                </div>
+            </div>
+        </div>
+    </section>
 
 <div class="cta-strip">
   <h2>¿Listo para reservar?</h2>

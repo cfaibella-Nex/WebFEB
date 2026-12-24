@@ -94,7 +94,7 @@
 @media (max-width: 768px) {
   /* Al mòbil la foto és l'argument: a dalt i sencera, text a sota */
   .pv-hero { display: block; min-height: 0; background: var(--obsidian); }
-  .pv-hero .hero-img { position: relative; opacity: 1; aspect-ratio: 1; }
+  .pv-hero .hero-img { position: relative; opacity: 1; aspect-ratio: 1; overflow: hidden; }
   .pv-hero .hero-overlay { display: none; }
   .pv-hero .hero-body { padding-top: 26px; }
 }
@@ -105,6 +105,10 @@
 }
 @media (prefers-reduced-motion: reduce) { .pv-band__img img { transition: none; } .pv-band:hover .pv-band__img img { transform: none; } }
 
-/* L'últim nivell de la ruta no és un separador */
-.breadcrumb [data-i18n] { margin: 0; }
-.breadcrumb span[data-i18n] { color: var(--humo-100); }
+/* ── Vídeo ambiental (initAutoVideo a main.js) ── */
+[data-auto-video] { position: relative; overflow: hidden; background: var(--obsidian); }
+.pv-live__video > img { width: 100%; height: 100%; object-fit: cover; }
+[data-auto-video] video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 700ms var(--ease); }
+[data-auto-video].is-playing video { opacity: 1; }
+.pv-band__img[data-auto-video] video { object-position: center 12%; }
+.pv-fmt img[src*="cantaora"] { object-position: center 4%; }

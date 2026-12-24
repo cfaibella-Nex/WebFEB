@@ -70,6 +70,7 @@
         .video-card:hover .gal-play { transform: translate(-50%,-50%) scale(1.12); }
         .video-card:hover .gal-play svg circle { stroke: rgba(255,255,255,.95); }
         @media (max-width: 720px) { .gal-videos { grid-template-columns: 1fr; } }
+        .video-card > img[src*="privados/"] { object-fit: cover; }
     </style>
 </head>
 <body>
@@ -81,8 +82,6 @@
         <div class="hero-overlay" style="background:rgba(10,10,10,.7)"></div>
         <div class="hero-pattern"></div>
         <div class="hero-body" style="padding-bottom:48px">
-            <div class="breadcrumb"><a href="index.html">Inicio</a><span>›</span>Galería</div>
-            <div class="hero-eyebrow">Fotos &amp; Vídeos</div>
             <h1 class="hero-title" style="font-size:clamp(2.5rem,6vw,4.5rem)">Galería</h1>
         </div>
     </section>
@@ -90,7 +89,6 @@
     <!-- Fotos -->
     <section class="section section--white">
         <div class="section-inner">
-            <div class="section-label">Fotografía</div>
             <h2 class="section-title" style="margin-bottom:28px">Momentos en escena</h2>
             <div data-ring-root>
                 <div class="ring" id="gallery" role="group" aria-label="Galería de fotos — arrastra para girar">
@@ -164,6 +162,24 @@
 
             <!-- Vídeos, integrats just sota el carrusel -->
             <div class="gal-videos">
+                <div class="video-card" onclick="playGalVideo(this)">
+                    <img src="assets/photos/privados/poster-evento-privado.jpg" alt="Cuatro bailaores en lo alto de la escalera de un evento privado — Ver vídeo" loading="lazy">
+                    <div class="gal-play">
+                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="31" stroke="rgba(255,255,255,.6)" stroke-width="2"/><polygon points="26,20 26,44 46,32" fill="rgba(255,255,255,.9)"/></svg>
+                    </div>
+                    <video playsinline preload="none" controlsList="nodownload" oncontextmenu="return false">
+                        <source src="assets/videos/evento-privado.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="video-card" onclick="playGalVideo(this)">
+                    <img src="assets/photos/privados/poster-evento-hotel.jpg" alt="Bailaora en una cena privada — Ver vídeo" loading="lazy">
+                    <div class="gal-play">
+                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="31" stroke="rgba(255,255,255,.6)" stroke-width="2"/><polygon points="26,20 26,44 46,32" fill="rgba(255,255,255,.9)"/></svg>
+                    </div>
+                    <video playsinline preload="none" controlsList="nodownload" oncontextmenu="return false">
+                        <source src="assets/videos/evento-hotel.mp4" type="video/mp4">
+                    </video>
+                </div>
                 <div class="video-card" onclick="playGalVideo(this)">
                     <img src="assets/photos/eventos/poster-manton.jpg" alt="Mantón flamenco — Ver vídeo">
                     <div class="gal-play">

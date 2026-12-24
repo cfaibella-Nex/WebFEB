@@ -94,7 +94,7 @@ const i18n = {
     "pv.o3": "Cumpleaños y fiestas privadas",
     "pv.o4": "Hoteles, restaurantes y espacios",
     "pv.v_title": "Así se vive de cerca",
-    "pv.v_desc": "Vídeo real de una actuación de nuestros artistas, grabado entre el público.",
+    "pv.v_desc": "Vídeo real de una cena privada, con nuestros artistas entre las mesas.",
     "pv.v_cue": "Ver el vídeo",
     "pv.s1_t": "Nos cuentas tu evento",
     "pv.s1_d": "Fecha, lugar, número de invitados y qué ambiente buscas.",
@@ -146,7 +146,7 @@ const i18n = {
     "tl.i_2": "No hace falta experiencia: palmas, compás y los primeros pasos, con profesores que también suben al escenario.",
     "tl.c1_k": "Team building",
     "tl.c1_t": "Talleres de empresa",
-    "tl.c1_d": "Una actividad diferente para tu equipo: escuchar, coordinarse y reírse juntos. Puedes rematarla con una actuación en directo de nuestros artistas.",
+    "tl.c1_d": "Un team building diferente para tu equipo: escuchar, coordinarse y reírse juntos. Puedes rematarla con una actuación en directo de nuestros artistas.",
     "tl.c1_b": "Pedir presupuesto",
     "tl.c2_k": "Cultura",
     "tl.c2_t": "Centros y entidades",
@@ -291,7 +291,7 @@ const i18n = {
     "pv.o3": "Aniversaris i festes privades",
     "pv.o4": "Hotels, restaurants i espais",
     "pv.v_title": "Així es viu de prop",
-    "pv.v_desc": "Vídeo real d’una actuació dels nostres artistes, gravat entre el públic.",
+    "pv.v_desc": "Vídeo real d’un sopar privat, amb els nostres artistes entre les taules.",
     "pv.v_cue": "Veure el vídeo",
     "pv.s1_t": "Ens expliques el teu esdeveniment",
     "pv.s1_d": "Data, lloc, nombre de convidats i quin ambient busques.",
@@ -343,7 +343,7 @@ const i18n = {
     "tl.i_2": "No cal experiència: palmes, compàs i els primers passos, amb professors que també pugen a l’escenari.",
     "tl.c1_k": "Team building",
     "tl.c1_t": "Tallers d’empresa",
-    "tl.c1_d": "Una activitat diferent per al teu equip: escoltar, coordinar-se i riure plegats. La pots rematar amb una actuació en directe dels nostres artistes.",
+    "tl.c1_d": "Un team building diferent per al teu equip: escoltar, coordinar-se i riure plegats. La pots rematar amb una actuació en directe dels nostres artistes.",
     "tl.c1_b": "Demanar pressupost",
     "tl.c2_k": "Cultura",
     "tl.c2_t": "Centres i entitats",
@@ -488,7 +488,7 @@ const i18n = {
     "pv.o3": "Birthdays and private parties",
     "pv.o4": "Hotels, restaurants and venues",
     "pv.v_title": "What it feels like up close",
-    "pv.v_desc": "Real footage of a performance by our artists, filmed from the audience.",
+    "pv.v_desc": "Real footage of a private dinner, with our artists among the tables.",
     "pv.v_cue": "Watch the video",
     "pv.s1_t": "Tell us about your event",
     "pv.s1_d": "Date, place, number of guests and the mood you want.",
@@ -540,7 +540,7 @@ const i18n = {
     "tl.i_2": "No experience needed: handclapping, rhythm and first steps, with teachers who also perform on stage.",
     "tl.c1_k": "Team building",
     "tl.c1_t": "Company workshops",
-    "tl.c1_d": "Something different for your team: listening, moving together and laughing together. You can finish with a live performance by our artists.",
+    "tl.c1_d": "Team building with a difference: listening, moving together and laughing together. You can finish with a live performance by our artists.",
     "tl.c1_b": "Request a quote",
     "tl.c2_k": "Culture",
     "tl.c2_t": "Centres and associations",
@@ -618,7 +618,6 @@ function buildNav(lang) {
       <a class="nav-link ${active('index.html')}"           href="${root}index.html"           data-i18n="nav.inicio">${t['nav.inicio']}</a>
       <a class="nav-link ${active('tablao.html')}"          href="${root}tablao.html"          data-i18n="nav.tablao">${t['nav.tablao']}</a>
       <a class="nav-link ${active('eventos.html')}"         href="${root}eventos.html"         data-i18n="nav.eventos">${t['nav.eventos']}</a>
-      <a class="nav-link ${active('eventos-privados.html')}" href="${root}eventos-privados.html" data-i18n="nav.privados">${t['nav.privados']}</a>
       <a class="nav-link ${active('clases.html')}"          href="${root}clases.html"          data-i18n="nav.clases">${t['nav.clases']}</a>
       <a class="nav-link ${active('talleres.html')}"        href="${root}talleres.html"        data-i18n="nav.talleres">${t['nav.talleres']}</a>
       <a class="nav-link ${active('galeria.html')}"         href="${root}galeria.html"         data-i18n="nav.galeria">${t['nav.galeria']}</a>
@@ -638,7 +637,6 @@ function buildNav(lang) {
   <a class="nav-link" href="${root}index.html" data-i18n="nav.inicio">${t['nav.inicio']}</a>
   <a class="nav-link" href="${root}tablao.html" data-i18n="nav.tablao">${t['nav.tablao']}</a>
   <a class="nav-link" href="${root}eventos.html" data-i18n="nav.eventos">${t['nav.eventos']}</a>
-  <a class="nav-link" href="${root}eventos-privados.html" data-i18n="nav.privados">${t['nav.privados']}</a>
   <a class="nav-link" href="${root}clases.html" data-i18n="nav.clases">${t['nav.clases']}</a>
   <a class="nav-link" href="${root}talleres.html" data-i18n="nav.talleres">${t['nav.talleres']}</a>
   <a class="nav-link" href="${root}galeria.html" data-i18n="nav.galeria">${t['nav.galeria']}</a>
@@ -672,7 +670,6 @@ function buildFooter(lang) {
         <a href="${root}talleres.html"  class="footer-link" data-i18n="nav.talleres">${t['nav.talleres']}</a>
         <a href="${root}clases.html"    class="footer-link" data-i18n="nav.clases">${t['nav.clases']}</a>
         <a href="${root}eventos.html"   class="footer-link" data-i18n="nav.eventos">${t['nav.eventos']}</a>
-        <a href="${root}eventos-privados.html" class="footer-link" data-i18n="nav.privados">${t['nav.privados']}</a>
         <a href="${root}contacto.html"  class="footer-link" data-i18n="nav.contacto">${t['nav.contacto']}</a>
       </div>
     </div>
@@ -870,6 +867,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initRing();
   initCollageVideo();
   initHoverVideo();
+  initAutoVideo();
   if (lang !== 'es') applyLang(lang);
 });
 
@@ -1252,5 +1250,31 @@ function initCollageVideo() {
     }
     document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
     paint();
+  });
+}
+
+/* ── Vídeo ambiental sense so ────────────────────────────
+   <div data-auto-video="ruta.mp4"><img …></div>
+   La foto és la versió base. El vídeo només es descarrega quan
+   el bloc entra en pantalla, i es pausa quan en surt. */
+function initAutoVideo() {
+  const conn = navigator.connection || {};
+  const slow = conn.saveData === true || /^(slow-)?2g$/.test(conn.effectiveType || '');
+  if (slow || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  document.querySelectorAll('[data-auto-video]').forEach(box => {
+    let v = null;
+    new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) { if (v) v.pause(); return; }
+      if (!v) {
+        v = document.createElement('video');
+        v.muted = true; v.loop = true; v.playsInline = true;
+        v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+        v.tabIndex = -1;
+        v.addEventListener('playing', () => box.classList.add('is-playing'), { once: true });
+        v.src = box.dataset.autoVideo;
+        box.appendChild(v);
+      }
+      v.play().catch(() => {});
+    }, { threshold: 0.25 }).observe(box);
   });
 }

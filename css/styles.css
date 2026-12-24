@@ -242,6 +242,7 @@ input, textarea, select { font-family: inherit; }
   min-height: 55vh;
 }
 .hero-inner .hero-title { font-size: clamp(2.5rem, 6vw, 5rem); }
+.hero-inner .hero-body { padding-top: 40px; }
 
 /* ── Services grid ────────────────────────────────────── */
 .services-grid {
@@ -387,9 +388,8 @@ input, textarea, select { font-family: inherit; }
 }
 
 /* ── Breadcrumb ───────────────────────────────────────── */
-.breadcrumb { font-size: 11px; color: var(--humo-100); letter-spacing: .05em; margin-bottom: 24px; }
-.breadcrumb a { color: var(--dorado); }
-.breadcrumb span { margin: 0 6px; opacity: .5; }
+/* La ruta "Inicio › Pàgina" repetia el títol: amagada a tota la web. Google la llegeix de les dades estructurades */
+.breadcrumb { display: none; }
 
 /* ── Blog ─────────────────────────────────────────────── */
 .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }

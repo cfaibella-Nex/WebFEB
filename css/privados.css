@@ -33,26 +33,24 @@
 .pv-steps span { color: var(--humo-100); font-size: .9375rem; }
 .pv-steps--row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 
-/* ── Ocasions: botons de vidre sobre les castanyoles ── */
+/* ── Ocasions: llista tipus carta, amb les castanyoles a la dreta ── */
 .occ { position: relative; overflow: hidden; background: #161517; color: var(--ivory-100); padding: clamp(76px, 10vw, 150px) var(--pad-x); }
 .occ::before { content: ''; position: absolute; inset: 0 0 0 auto; width: min(62%, 1000px); background: url(../assets/photos/castanuelas.jpg) 50% 34% / cover no-repeat; opacity: .8; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 45%); mask-image: linear-gradient(to right, transparent 0, #000 45%); }
 .occ::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, var(--granate) 0%, var(--granate) 34%, rgba(118,18,36,.72) 56%, rgba(118,18,36,.12) 100%); }
 .occ .section-inner { position: relative; z-index: 1; }
 .occ h2 { font-family: var(--font-d); font-size: clamp(2.5rem, 6.4vw, 5.4rem); line-height: 1; letter-spacing: -.01em; }
-.occ p { font-family: var(--font-d); font-style: italic; font-size: clamp(1.15rem, 2vw, 1.5rem); margin: 14px 0 38px; }
-.occ__list { display: flex; flex-wrap: wrap; gap: 14px; max-width: 860px; }
-.occ__b { padding: 19px 30px; font-family: var(--font-d); font-weight: 700; font-size: clamp(1.1rem, 1.7vw, 1.4rem); line-height: 1.2;
-  background: rgba(20,8,10,.42); border: 1px solid rgba(253,250,245,.34); border-radius: var(--petal);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  transition: background var(--trans), color var(--trans), border-radius .45s var(--ease); }
-.occ__b::after { content: '→'; margin-left: 12px; font-family: var(--font-b); font-weight: 400; }
-.occ__b:hover { background: var(--ivory-100); color: var(--granate); border-radius: 18px 3px 18px 3px; }
+.occ p { font-family: var(--font-d); font-style: italic; font-size: clamp(1.15rem, 2vw, 1.5rem); margin: 14px 0 30px; }
+.occ__list { max-width: 540px; border-top: 1px solid rgba(253,250,245,.3); }
+.occ__b { position: relative; display: block; padding: 17px 0 18px; border-bottom: 1px solid rgba(253,250,245,.3); font-family: var(--font-d); font-weight: 400; font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.2; transition: padding-left .45s var(--ease); }
+.occ__b::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ivory-100); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+@media (hover: hover) { .occ__b:hover { padding-left: 16px; } .occ__b:hover::after { transform: scaleX(1); } }
+.occ__b:active { padding-left: 16px; }
+@media (prefers-reduced-motion: reduce) { .occ__b, .occ__b::after { transition: none; } }
 .occ__b:focus-visible { outline: 2px solid var(--ivory-100); outline-offset: 3px; }
 @media (max-width: 768px) {
   .occ { padding-top: 58vw; }
   .occ::before { inset: 0 0 auto 0; width: 100%; height: 82vw; opacity: 1; -webkit-mask-image: none; mask-image: none; }
   .occ::after { background: linear-gradient(to bottom, rgba(118,18,36,.05) 0, rgba(118,18,36,.55) 48vw, var(--granate) 80vw); }
-  .occ__b { padding: 16px 22px; }
 }
 
 /* ── Formulari ── */

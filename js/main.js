@@ -1140,7 +1140,20 @@ function initRing() {
       down = false;
       ring.classList.remove('is-dragging');
       try { ring.releasePointerCapture(e.pointerId); } catch (_) {}
+      /* Toc sense arrossegar. Amb setPointerCapture el "click" no arriba a la
+         targeta (va al contenidor), així que la busquem per coordenades. */
+      if (e.type === 'pointerup' && moved <= 6) {
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        const c = el && el.closest('.ring-card');
+        if (c) { setTimeout(() => pick(c), 0); return; }
+      }
       goTo(Math.round(rot / step));
+    };
+    /* Targeta lateral → al centre; frontal → lightbox */
+    const pick = c => {
+      const i = cards.indexOf(c);
+      if (!c.classList.contains('is-front')) { goTo(i); return; }
+      if (typeof window.openLightbox === 'function') window.openLightbox(i);
     };
     ring.addEventListener('pointerup', end);
     ring.addEventListener('pointercancel', end);
@@ -1161,12 +1174,8 @@ function initRing() {
       ring.addEventListener('pointerleave', () => setHover(false));
     }
 
-    /* Clic: targeta lateral → al centre; frontal → lightbox */
-    cards.forEach((c, i) => c.addEventListener('click', e => {
-      if (moved > 6) { e.preventDefault(); return; }
-      if (!c.classList.contains('is-front')) { goTo(i); return; }
-      if (typeof window.openLightbox === 'function') window.openLightbox(i);
-    }));
+    /* Teclat (Intro/espai): és l'únic click que ens arriba amb detail 0 */
+    cards.forEach(c => c.addEventListener('click', e => { if (e.detail === 0) pick(c); }));
 
     /* Fletxes, teclat i roda horitzontal */
     if (root) {

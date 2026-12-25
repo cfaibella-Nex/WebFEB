@@ -1030,5 +1030,19 @@ iframe, video { cursor: auto; }
 .cta-strip::before { content: ''; position: absolute; z-index: -1; inset: 0 0 0 auto; width: min(56%, 820px);
   background: url(../assets/photos/castanuelas.jpg) 50% 36% / cover no-repeat; opacity: .5;
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 75%); mask-image: linear-gradient(to right, transparent 0, #000 75%); }
-@media (max-width: 768px) { .cta-strip::before { width: 100%; opacity: .26; } }
+/* Una imatge per pàgina: castanyoles (inici), ventall (tablao), bata de cola (classes).
+   "screen" fa desaparèixer el fons negre de la foto i deixa només la figura sobre el granat. */
+.cta-strip--abanico::before { background-image: url(../assets/photos/cta/abanico.jpg); background-position: 50% 12%; mix-blend-mode: screen; opacity: .62; }
+.cta-strip--bata::before { background-image: url(../assets/photos/cta/bata.jpg); background-position: 50% 34%; opacity: .42; }
+@media (max-width: 768px) { .cta-strip::before { width: 100%; opacity: .26; } .cta-strip--abanico::before { opacity: .34; } .cta-strip--bata::before { opacity: .24; } }
 .cta-strip p { max-width: 52ch; margin-left: auto; margin-right: auto; opacity: 1; }
+
+/* Tablao: la vora de la foto i del vídeo es fon amb el fons, sense tall */
+@media (min-width: 769px) { .hero-inner[data-hero-video] .hero-img { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 38%); mask-image: linear-gradient(to right, transparent 0, #000 38%); } }
+@media (max-width: 768px) {
+  .hero-inner[data-hero-video] .hero-img { width: 100%; opacity: .8; }
+  .hero-inner[data-hero-video] .hero-overlay { background: linear-gradient(to right, rgba(10,10,10,.88) 0%, rgba(10,10,10,.72) 62%, rgba(10,10,10,.5) 100%), linear-gradient(to top, #0A0A0A 0%, transparent 30%); }
+  .hero-inner[data-hero-video] .hero-img video.hero-video { object-position: 78% center; }
+  .hero-inner[data-hero-video] .hero-sub { color: var(--ivory-100); }
+}
+.ring-count { white-space: nowrap; }

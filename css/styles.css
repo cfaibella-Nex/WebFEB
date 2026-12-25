@@ -1037,12 +1037,20 @@ iframe, video { cursor: auto; }
 @media (max-width: 768px) { .cta-strip::before { width: 100%; opacity: .26; } .cta-strip--abanico::before { opacity: .34; } .cta-strip--bata::before { opacity: .24; } }
 .cta-strip p { max-width: 52ch; margin-left: auto; margin-right: auto; opacity: 1; }
 
-/* Tablao: la vora de la foto i del vídeo es fon amb el fons, sense tall */
-@media (min-width: 769px) { .hero-inner[data-hero-video] .hero-img { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 38%); mask-image: linear-gradient(to right, transparent 0, #000 38%); } }
+/* Tablao: vídeo vertical sense estirar-lo. Panell estret i alt a la dreta, fos amb el fons.
+   Sense el ratllat diagonal: sobre un vídeo sembla soroll. */
+.hero-inner[data-hero-video] .hero-pattern { display: none; }
+@media (min-width: 769px) {
+  .hero-inner[data-hero-video] { min-height: min(82vh, 690px); }
+  .hero-inner[data-hero-video] .hero-img { width: 44%; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 34%); mask-image: linear-gradient(to right, transparent 0, #000 34%); }
+  .hero-inner[data-hero-video] .hero-img img { object-position: 58% center; }
+  .hero-inner[data-hero-video] .hero-img video.hero-video { object-position: center 10%; }
+  .hero-inner[data-hero-video] .hero-overlay { background: linear-gradient(to top, #0A0A0A 0%, rgba(10,10,10,0) 22%); }
+}
 @media (max-width: 768px) {
-  .hero-inner[data-hero-video] .hero-img { width: 100%; opacity: .8; }
-  .hero-inner[data-hero-video] .hero-overlay { background: linear-gradient(to right, rgba(10,10,10,.88) 0%, rgba(10,10,10,.72) 62%, rgba(10,10,10,.5) 100%), linear-gradient(to top, #0A0A0A 0%, transparent 30%); }
-  .hero-inner[data-hero-video] .hero-img video.hero-video { object-position: 78% center; }
+  .hero-inner[data-hero-video] .hero-img { width: 100%; opacity: .92; }
+  .hero-inner[data-hero-video] .hero-overlay { background: linear-gradient(to right, rgba(10,10,10,.8) 0%, rgba(10,10,10,.5) 60%, rgba(10,10,10,.15) 100%), linear-gradient(to top, #0A0A0A 0%, transparent 30%); }
+  .hero-inner[data-hero-video] .hero-img video.hero-video { object-position: center 20%; }
   .hero-inner[data-hero-video] .hero-sub { color: var(--ivory-100); }
 }
 .ring-count { white-space: nowrap; }

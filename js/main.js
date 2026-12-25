@@ -192,8 +192,6 @@ const i18n = {
     "fs.priv": "¿Quieres una fiesta solo para los tuyos?",
     "pv.taller": "Ver los talleres para grupos",
     "fs.desc": "Sevillanas, rumba y mucha gente con ganas de bailar. Ven en pareja, con amigos o por tu cuenta.",
-    "fs.wall_t": "Más de 20 fiestas, y seguimos bailando",
-    "fs.wall_s": "Carteles de ediciones anteriores",
     "fs.busca": "¿Buscas los tardeos de Los Claveles?",
     "lv.1": "Nivel 1",
     "lv.1t": "Iniciación",
@@ -208,7 +206,7 @@ const i18n = {
     "fs.gra_ok": "La fiesta del 21 de noviembre agotó las entradas.",
     "fs.ver": "Ver el vídeo",
     "fs.real_t": "Así se vive un tardeo",
-    "fs.real_s": "Imágenes de nuestras fiestas. Los vídeos completos, en Instagram.",
+    "fs.real_s": "Más de 20 fiestas, y seguimos bailando. Los vídeos completos, en Instagram.",
     'footer.services': 'Servicios',
     'footer.company':  'Compañía',
     'footer.contact':  'Contacto',
@@ -426,8 +424,6 @@ const i18n = {
     "fs.priv": "Vols una festa només per als teus?",
     "pv.taller": "Veure els tallers per a grups",
     "fs.desc": "Sevillanes, rumba i molta gent amb ganes de ballar. Vine en parella, amb amics o pel teu compte.",
-    "fs.wall_t": "Més de 20 festes, i continuem ballant",
-    "fs.wall_s": "Cartells d’edicions anteriors",
     "fs.busca": "Busques els tardeos de Los Claveles?",
     "lv.1": "Nivell 1",
     "lv.1t": "Iniciació",
@@ -442,7 +438,7 @@ const i18n = {
     "fs.gra_ok": "La festa del 21 de novembre va esgotar les entrades.",
     "fs.ver": "Veure el vídeo",
     "fs.real_t": "Així es viu un tardeo",
-    "fs.real_s": "Imatges de les nostres festes. Els vídeos sencers, a Instagram.",
+    "fs.real_s": "Més de 20 festes, i continuem ballant. Els vídeos sencers, a Instagram.",
     'footer.services': 'Serveis',
     'footer.company':  'Companyia',
     'footer.contact':  'Contacte',
@@ -660,8 +656,6 @@ const i18n = {
     "fs.priv": "Want a party just for your group?",
     "pv.taller": "See our group workshops",
     "fs.desc": "Sevillanas, rumba and plenty of people ready to dance. Come as a couple, with friends or on your own.",
-    "fs.wall_t": "Over 20 parties, and still dancing",
-    "fs.wall_s": "Posters from past editions",
     "fs.busca": "Looking for the Los Claveles parties?",
     "lv.1": "Level 1",
     "lv.1t": "Beginner",
@@ -676,7 +670,7 @@ const i18n = {
     "fs.gra_ok": "The 21 November party sold out.",
     "fs.ver": "Watch the video",
     "fs.real_t": "What a tardeo feels like",
-    "fs.real_s": "Moments from our parties. Full videos on Instagram.",
+    "fs.real_s": "Over 20 parties, and still dancing. Full videos on Instagram.",
     'footer.services': 'Services',
     'footer.company':  'Company',
     'footer.contact':  'Contact',
@@ -1402,33 +1396,56 @@ function initAutoVideo() {
 
 /* ── Música en directe (botó [data-musica]) ──────────────
    Els navegadors no deixen que soni res sense un clic. Un sol
-   àudio per pàgina, compartit per tots els botons: so gravat al
-   nostre tablao. Para en sortir de la secció o de la pestanya. */
+   àudio, compartit per tots els botons: so gravat al
+   nostre tablao. Un cop encesa, segueix baixant la pàgina i
+   passant a una altra; calla si es canvia de pestanya. */
 function initMusica() {
+  const MEM = 'feb-musica';                        /* {on, t}: segueix sonant en canviar de pàgina */
+  const mem = v => { try { return v ? sessionStorage.setItem(MEM, JSON.stringify(v)) : JSON.parse(sessionStorage.getItem(MEM) || '{}'); } catch (e) { return {}; } };
   const btns = [...document.querySelectorAll('[data-musica]')];
-  if (!btns.length) return;
+  const prev = mem();
+  if (!btns.length && !prev.on) return;
+  /* Botó fix: només surt quan la música sona i cap altre botó és a la vista. */
+  const fix = document.createElement('button');
+  fix.type = 'button'; fix.className = 'snd snd--fix';
+  fix.innerHTML = '<i class="snd__eq" aria-hidden="true"><b></b><b></b><b></b></i><span data-i18n="snd.on"></span>';
+  document.body.appendChild(fix);
+  const tots = btns.concat(fix), vis = new Set();
   let au = null, on = false;
   const paint = () => {
-    const t = i18n[localStorage.getItem('feb-lang') || 'es'] || i18n.es;
-    btns.forEach(b => {
-      const k = on ? 'snd.off' : 'snd.on', s = b.querySelector('[data-i18n]');
+    const t = i18n[localStorage.getItem('feb-lang') || 'es'] || i18n.es, k = on ? 'snd.off' : 'snd.on';
+    tots.forEach(b => {
+      const s = b.querySelector('[data-i18n]');
       b.classList.toggle('is-on', on);
       s.setAttribute('data-i18n', k); s.textContent = t[k];
     });
+    fix.classList.toggle('is-vis', on && !vis.size);
   };
-  const stop = () => { on = false; if (au) au.pause(); paint(); };
-  const play = () => {
-    if (!au) { au = new Audio(btns[0].dataset.musica); au.loop = true; au.volume = .85; }
-    au.play().then(() => { on = true; paint(); }).catch(stop);
+  const stop = () => { on = false; if (au) au.pause(); mem({ on: false }); paint(); };
+  const play = desde => {
+    if (!au) {
+      au = new Audio('assets/audio/flamenco-en-directo.mp3'); au.loop = true; au.volume = .85;
+      if (desde) au.currentTime = desde;
+    }
+    return au.play().then(() => { on = true; mem({ on: true, t: au.currentTime }); paint(); });
   };
-  btns.forEach(b => b.addEventListener('click', () => on ? stop() : play()));
-  document.addEventListener('visibilitychange', () => { if (document.hidden && on) stop(); });
+  tots.forEach(b => b.addEventListener('click', () => on ? stop() : play().catch(stop)));
+  document.addEventListener('visibilitychange', () => {
+    if (!on) return;
+    if (document.hidden) au.pause(); else au.play().catch(stop);
+  });
+  window.addEventListener('pagehide', () => { if (on) mem({ on: true, t: au.currentTime }); });
+  /* Si s'obre un vídeo amb so propi (galeria), la música calla. */
+  const calla = e => { const v = e.target; if (on && v.tagName === 'VIDEO' && !v.muted && !v.paused) stop(); };
+  document.addEventListener('play', calla, true);
+  document.addEventListener('volumechange', calla, true);
   if ('IntersectionObserver' in window) {
-    const vis = new Set();
     const io = new IntersectionObserver(es => {
       es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target));
-      if (!vis.size && on) stop();
-    });
-    new Set(btns.map(b => b.closest('section'))).forEach(s => io.observe(s));
+      paint();
+    }, { rootMargin: '-80px 0px 0px 0px' });   /* sota el menú no compta com a vist */
+    btns.forEach(b => io.observe(b));
   }
+  paint();
+  if (prev.on) play(prev.t).catch(() => {});       /* si el navegador ho bloqueja, queda el botó */
 }

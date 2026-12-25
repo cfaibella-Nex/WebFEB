@@ -163,20 +163,7 @@
 .fs-pas { background: #111; color: var(--ivory-100); padding: 34px var(--pad-x); display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 6px 24px; }
 .fs-pas p { font-family: var(--font-d); font-size: 1.25rem; }
 
-/* ── Botó de música ── */
-.snd { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; padding: 10px 2px; min-height: 44px; background: none; border: 0; color: var(--ivory-100); font: 600 .92rem/1 var(--font-b, inherit); cursor: pointer; }
-.snd span { border-bottom: 1px solid currentColor; padding-bottom: 5px; }
-.snd:focus-visible { outline: 2px solid var(--ivory-100); outline-offset: 4px; }
-.snd__eq { display: flex; align-items: flex-end; gap: 3px; height: 18px; }
-.snd__eq b { width: 3px; height: 100%; background: currentColor; transform: scaleY(.35); transform-origin: bottom; }
-.snd__eq b:nth-child(2) { transform: scaleY(.8); }
-.snd.is-on .snd__eq b { animation: snd .9s ease-in-out infinite alternate; }
-.snd.is-on .snd__eq b:nth-child(2) { animation-duration: .6s; }
-.snd.is-on .snd__eq b:nth-child(3) { animation-duration: .75s; }
-@keyframes snd { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
-.pv-live__video .snd { position: absolute; z-index: 3; left: 16px; bottom: 16px; margin: 0; padding: 0 18px; background: rgba(10,10,10,.62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-radius: 3px 14px 3px 14px; }
-.pv-live__video .snd span { border: 0; padding: 0; }
-@media (prefers-reduced-motion: reduce) { .snd.is-on .snd__eq b { animation: none; } }
+.pv-live__video .snd { position: absolute; z-index: 3; left: 16px; bottom: 16px; margin: 0; }
 .pv-band[id] { scroll-margin-top: var(--nav-h); }
 
 /* ── Fiestas: les dues fotos en gran, moments reals i pocs cartells ── */
@@ -194,26 +181,28 @@
 .fs-ig { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; color: inherit; font-size: .92rem; opacity: .85; text-decoration: underline; text-underline-offset: 4px; }
 .fs-ig:hover { opacity: 1; }
 
-.real { background: var(--obsidian); color: var(--ivory-100); padding: var(--sec-y) max(var(--pad-x), calc((100vw - var(--max-w)) / 2)); display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: auto 1fr; gap: 22px; }
-.real__t { grid-column: 2 / 4; align-self: end; padding: 0 0 18px clamp(0px, 2vw, 30px); }
-.real__t .section-title { color: inherit; }
-.real__t p { color: var(--ivory-400); max-width: 44ch; line-height: 1.65; }
-.real__i { position: relative; display: block; overflow: hidden; border-radius: var(--petal-l); aspect-ratio: 4/5; background: #1a1012; }
-.real__i img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
-.real__i:hover img { transform: scale(1.03); }
-.real__i:focus-visible { outline: 2px solid var(--ivory-100); outline-offset: 4px; }
-.real__i--1 { grid-column: 1; grid-row: 1 / 3; aspect-ratio: auto; min-height: 100%; }
-@media (max-width: 900px) {
-  .real { grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 12px; }
-  .real__t, .real__i--1 { grid-column: 1 / -1; grid-row: auto; padding-left: 0; }
-  .real__i--1 { aspect-ratio: 1; min-height: 0; }
-}
-
-.posters { background: var(--ivory-400); padding: var(--sec-y) max(var(--pad-x), calc((100vw - var(--max-w)) / 2)); }
-.posters__g { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2vw, 28px); margin-top: 34px; }
-.posters__g img { width: 100%; height: 100%; aspect-ratio: 3/4; object-fit: cover; box-shadow: 0 12px 30px rgba(40,16,10,.2); }
-@media (max-width: 768px) { .posters__g { grid-template-columns: 1fr 1fr; } }
-@media (prefers-reduced-motion: reduce) { .real__i img { transition: none; } .real__i:hover img { transform: none; } }
+/* Dos vídeos llargs, de lluny, amb un cartell inclinat i mig translúcid al davant (els cartells es van rellevant) */
+.viu { background: var(--obsidian); color: var(--ivory-100); padding: var(--sec-y) 0 calc(var(--sec-y) + 30px); overflow: hidden; }
+.viu__t { padding: 0 max(var(--pad-x), calc((100vw - var(--max-w)) / 2)); margin-bottom: clamp(28px, 4vw, 48px); }
+.viu__t .section-title { color: inherit; }
+.viu__t p { color: var(--ivory-400); max-width: 60ch; line-height: 1.65; }
+@media (min-width: 769px) { .viu__t { display: grid; grid-template-columns: 1fr auto; align-items: end; } .viu__t .snd { grid-column: 2; grid-row: 1 / 3; margin: 0; } }
+.viu__g { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1vw, 16px); }
+.viu__p { position: relative; display: block; }
+.viu__p:focus-visible { outline: 2px solid var(--ivory-100); outline-offset: 4px; }
+.viu__v { position: relative; display: block; overflow: hidden; aspect-ratio: 1080/884; background: #1a1012; }
+.viu__p--b .viu__v { border-radius: 0 60px 0 0; } .viu__p--g .viu__v { border-radius: 0 0 0 60px; }
+.viu__v img, .viu__v video { width: 100%; height: 100%; object-fit: cover; }
+.viu__c { position: absolute; bottom: -26px; width: 38%; aspect-ratio: 3/4; opacity: .84; transform: rotate(-8deg); transition: opacity .3s, transform .6s var(--ease); box-shadow: 0 22px 50px rgba(0,0,0,.5); }
+.viu__p--b .viu__c { left: 30%; } .viu__p--g .viu__c { left: 27%; transform: rotate(7deg); }
+.viu__c img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: cartell 24s infinite; }
+.viu__c img:nth-child(1) { opacity: 1; animation-name: cartell1; } .viu__c img:nth-child(2) { animation-delay: 6s; } .viu__c img:nth-child(3) { animation-delay: 12s; } .viu__c img:nth-child(4) { animation-delay: 18s; }
+.viu__p--g .viu__c img { animation-delay: 3s; } .viu__p--g .viu__c img:nth-child(2) { animation-delay: 9s; } .viu__p--g .viu__c img:nth-child(3) { animation-delay: 15s; } .viu__p--g .viu__c img:nth-child(4) { animation-delay: 21s; }
+@keyframes cartell { 0% { opacity: 0; } 4%, 25% { opacity: 1; } 29%, 100% { opacity: 0; } }
+@keyframes cartell1 { 0%, 25% { opacity: 1; } 29%, 96% { opacity: 0; } 100% { opacity: 1; } }
+@media (hover: hover) { .viu__p:hover .viu__c { opacity: .97; transform: rotate(-4deg); } .viu__p--g:hover .viu__c { transform: rotate(3deg); } }
+@media (max-width: 768px) { .viu__g { grid-template-columns: 1fr; gap: 54px; } .viu__p--b .viu__v, .viu__p--g .viu__v { border-radius: 0; } }
+@media (prefers-reduced-motion: reduce) { .viu__c { transition: none; } .viu__c img { animation: none !important; } }
 
 /* ── Clases: foto a cada nivell ── */
 .lvl .card-img { aspect-ratio: 4/3; overflow: hidden; background: var(--obsidian); }

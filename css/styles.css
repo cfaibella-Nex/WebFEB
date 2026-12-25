@@ -669,7 +669,7 @@ input, textarea, select { font-family: inherit; }
    escala i compressió lateral es calculen al JS, de manera que
    no depenem de la magnificació imprevisible de `perspective`.
    ══════════════════════════════════════════════════════════ */
-.ring {
+.ring { isolation: isolate;
   position: relative;
   height: clamp(440px, 52vw, 660px);
   margin-top: 20px;
@@ -1054,3 +1054,20 @@ iframe, video { cursor: auto; }
   .hero-inner[data-hero-video] .hero-sub { color: var(--ivory-100); }
 }
 .ring-count { white-space: nowrap; }
+
+/* ── Botó de música ── */
+.snd { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; padding: 0 22px 0 18px; min-height: 48px; background: rgba(10,10,10,.5); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(250,240,225,.45); border-radius: 3px 16px 3px 16px; color: var(--ivory-100); font: 600 .95rem/1 var(--font-b, inherit); cursor: pointer; transition: background .25s, border-color .25s; }
+.snd:hover, .snd.is-on { background: rgba(140,20,35,.72); border-color: rgba(250,240,225,.75); }
+.hero-actions .snd { margin: 0; }
+.snd--fix { position: fixed; z-index: 90; left: 18px; bottom: 20px; margin: 0; background: rgba(10,10,10,.8); visibility: hidden; opacity: 0; transform: translateY(10px); transition: opacity .25s, transform .25s, visibility .25s; }
+.snd--fix.is-vis { visibility: visible; background: rgba(120,18,32,.94); opacity: 1; transform: none; }
+.snd:focus-visible { outline: 2px solid var(--ivory-100); outline-offset: 4px; }
+.snd__eq { display: flex; align-items: flex-end; gap: 3px; height: 18px; }
+.snd__eq b { width: 3px; height: 100%; background: currentColor; transform: scaleY(.35); transform-origin: bottom; }
+.snd__eq b:nth-child(2) { transform: scaleY(.8); }
+.snd.is-on .snd__eq b { animation: snd .9s ease-in-out infinite alternate; }
+.snd.is-on .snd__eq b:nth-child(2) { animation-duration: .6s; }
+.snd.is-on .snd__eq b:nth-child(3) { animation-duration: .75s; }
+@keyframes snd { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .snd.is-on .snd__eq b { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .snd--fix { transition: none; } }

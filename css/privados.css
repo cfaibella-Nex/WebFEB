@@ -181,7 +181,7 @@
 .pv-band__img--fan { position: relative; overflow: hidden; display: grid; place-items: center; }
 .pv-band__img--fan > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .fan { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center; width: 100%; padding: 40px 0; }
-.pv-band__img .fan img { position: relative; width: clamp(110px, 17vw, 270px); height: auto; flex: none; object-fit: contain; transform: none; box-shadow: 0 16px 38px rgba(0,0,0,.5); transition: transform .5s var(--ease); }
+.pv-band__img .fan img { position: relative; width: clamp(96px, 12.5vw, 200px); height: auto; flex: none; object-fit: contain; transform: none; box-shadow: 0 16px 38px rgba(0,0,0,.5); transition: transform .5s var(--ease); }
 .pv-band__img .fan img:nth-child(1) { transform: rotate(-8deg) translate(16%, 5%); }
 .pv-band__img .fan img:nth-child(2) { transform: scale(1.08); z-index: 2; }
 .pv-band__img .fan img:nth-child(3) { transform: rotate(8deg) translate(-16%, 5%); }
@@ -190,7 +190,7 @@
   .pv-band:hover .fan img:nth-child(2) { transform: scale(1.1); }
   .pv-band:hover .fan img:nth-child(3) { transform: rotate(11deg) translate(-6%, 4%); }
 }
-@media (max-width: 900px) { .pv-band__img .fan img { width: 34%; } }
+@media (max-width: 900px) { .pv-band__img .fan img { width: 27%; } }
 @media (prefers-reduced-motion: reduce) { .pv-band__img .fan img { transition: none; } }
 
 /* ── Botó de música ── */
@@ -207,3 +207,28 @@
 .pv-live__video .snd { position: absolute; z-index: 3; left: 16px; bottom: 16px; margin: 0; padding: 0 18px; background: rgba(10,10,10,.62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-radius: 3px 14px 3px 14px; }
 .pv-live__video .snd span { border: 0; padding: 0; }
 @media (prefers-reduced-motion: reduce) { .snd.is-on .snd__eq b { animation: none; } }
+/* Cartells més petits i els dels costats una mica translúcids: el vídeo ha de respirar */
+.fan { align-self: end; padding: 0 0 34px; }
+.pv-band__img .fan img:nth-child(1), .pv-band__img .fan img:nth-child(3) { opacity: .84; }
+.pv-band:hover .fan img:nth-child(n) { opacity: 1; }
+.pv-band__img--fan[data-auto-video] video { z-index: 1; object-position: center 20%; }
+
+/* ── Fiestas: portada en dos triangles, un per tardeo ── */
+.fs-hero .tri { width: 62%; }
+.tri a { position: absolute; inset: 0; display: block; overflow: hidden; background: var(--obsidian); }
+.tri a img, .tri a video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tri .tri__a { clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px)); }
+.tri .tri__b { clip-path: polygon(0 8px, calc(100% - 8px) 100%, 0 100%); }
+.fs-hero .tri .tri__a img, .tri .tri__a video { object-position: center 30%; }
+.fs-hero .tri .tri__b img, .tri .tri__b video { object-position: center 38%; }
+.tri .tri__b img, .tri .tri__b video { transform: translate(-9%, 4%) scale(1.2); }
+@media (min-width: 769px) { .fs-hero .hero-sub { max-width: 21ch; } .fs-hero .hero-desc { max-width: 38ch; } }
+.pv-band[id] { scroll-margin-top: var(--nav-h); }
+.fs-hero .hero-overlay { pointer-events: none; background: linear-gradient(to right, #0A0A0A 0%, #0A0A0A 38%, rgba(10,10,10,.6) 47%, rgba(10,10,10,0) 60%); }
+@media (max-width: 768px) { .fs-hero .tri { width: 100%; aspect-ratio: 1 / 1.05; } }
+
+/* ── Clases: foto a cada nivell ── */
+.lvl .card-img { aspect-ratio: 4/3; overflow: hidden; background: var(--obsidian); }
+.lvl .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.lvl:hover .card-img img { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .lvl .card-img img { transition: none; } .lvl:hover .card-img img { transform: none; } }

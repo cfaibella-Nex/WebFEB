@@ -48,9 +48,12 @@
 <body>
 <div id="nav-placeholder"></div>
 
-<section class="hero pv-hero fs-hero" data-hero-video="assets/videos/fiesta-hero.mp4" data-hero-delay="600">
+<section class="hero pv-hero fs-hero">
   <div class="hero-bg"></div>
-  <div class="hero-img"><img src="assets/photos/fiestas/fiesta-hero.jpg" alt="Pista llena en un tardeo de Los Claveles" loading="eager" fetchpriority="high"></div>
+  <div class="hero-img tri">
+    <a class="tri__a" href="#barcelona" data-auto-video="assets/videos/fiesta-hero.mp4" aria-label="Barcelona"><img src="assets/photos/fiestas/fiesta-hero.jpg" alt="Pista llena en el tardeo de Los Claveles en Barcelona" loading="eager" fetchpriority="high"></a>
+    <a class="tri__b" href="#granollers" data-auto-video="assets/videos/fiesta-hero-granollers.mp4" aria-label="Granollers"><img src="assets/photos/fiestas/fiesta-granollers.jpg" alt="Baile en la fiesta de Los Claveles en Granollers" loading="eager"></a>
+  </div>
   <div class="hero-overlay"></div>
   <div class="hero-body">
     <img class="fs-logo" src="assets/photos/eventos/logo_claveles.png" alt="Los Claveles" width="110" height="110">
@@ -58,6 +61,7 @@
     <p class="hero-sub" data-i18n="fs.sub">Los tardeos de Los Claveles, en Barcelona y Granollers</p>
     <p class="hero-desc" data-i18n="fs.desc">Sevillanas, rumba y mucha gente con ganas de bailar. Ven en pareja, con amigos o por tu cuenta.</p>
     <div class="hero-actions"><a href="https://booking.flamencoeventsbarcelona.com" class="btn btn-lg btn-inverse" data-i18n="nav.cta">Reservar</a></div>
+    <button type="button" class="snd" data-musica="assets/audio/flamenco-en-directo.mp3"><i class="snd__eq" aria-hidden="true"><b></b><b></b><b></b></i><span data-i18n="snd.on">Escuchar música</span></button>
   </div>
 </section>
 
@@ -70,8 +74,8 @@
   <div class="wall__row wall__row--rev"><div class="wall__set"><img src="assets/photos/fiestas/costabreve-01.jpg" width="422" height="560" alt="Cartel de una fiesta de Los Claveles en Barcelona" loading="lazy" decoding="async"><img src="assets/photos/fiestas/granollers-02.jpg" width="422" height="560" alt="Cartel de una fiesta de Los Claveles en Granollers" loading="lazy" decoding="async"><img src="assets/photos/fiestas/costabreve-03.jpg" width="419" height="560" alt="Cartel de una fiesta de Los Claveles en Barcelona" loading="lazy" decoding="async"><img src="assets/photos/fiestas/granollers-07.jpg" width="448" height="560" alt="Cartel de una fiesta de Los Claveles en Granollers" loading="lazy" decoding="async"><img src="assets/photos/fiestas/granollers-06.jpg" width="419" height="560" alt="Cartel de una fiesta de Los Claveles en Granollers" loading="lazy" decoding="async"><img src="assets/photos/fiestas/costabreve-05.jpg" width="419" height="560" alt="Cartel de una fiesta de Los Claveles en Barcelona" loading="lazy" decoding="async"><img src="assets/photos/fiestas/granollers-11.jpg" width="419" height="560" alt="Cartel de una fiesta de Los Claveles en Granollers" loading="lazy" decoding="async"><img src="assets/photos/fiestas/granollers-10.jpg" width="419" height="560" alt="Cartel de una fiesta de Los Claveles en Granollers" loading="lazy" decoding="async"></div><div class="wall__set" aria-hidden="true"><img src="assets/photos/fiestas/costabreve-01.jpg" width="422" height="560" alt="" loading="lazy" decoding="async"><img src="assets/photos/fiestas/granollers-02.jpg" width="422" height="560" alt="" loading="lazy" decoding="async"><img src="assets/photos/fiestas/costabreve-03.jpg" width="419" height="560" alt="" loading="lazy" decoding="async"><img src="assets/photos/fiestas/granollers-07.jpg" width="448" height="560" alt="" loading="lazy" decoding="async"><img src="assets/photos/fiestas/granollers-06.jpg" width="419" height="560" alt="" loading="lazy" decoding="async"><img src="assets/photos/fiestas/costabreve-05.jpg" width="419" height="560" alt="" loading="lazy" decoding="async"><img src="assets/photos/fiestas/granollers-11.jpg" width="419" height="560" alt="" loading="lazy" decoding="async"><img src="assets/photos/fiestas/granollers-10.jpg" width="419" height="560" alt="" loading="lazy" decoding="async"></div></div>
 </section>
 
-<section class="pv-band ">
-  <div class="pv-band__img pv-band__img--fan"><img class="fan__bg" src="assets/photos/fiestas/fiesta-granollers.jpg" alt="Ambiente de baile en la fiesta de Granollers" loading="lazy"><div class="fan" aria-hidden="true"><img src="assets/photos/fiestas/granollers-08.jpg" width="419" height="560" alt="" loading="lazy" decoding="async"><img src="assets/photos/fiestas/granollers-05.jpg" width="419" height="560" alt="" loading="lazy" decoding="async"><img src="assets/photos/fiestas/granollers-01.jpg" width="453" height="560" alt="" loading="lazy" decoding="async"></div></div>
+<section class="pv-band" id="granollers">
+  <div class="pv-band__img pv-band__img--fan" data-auto-video="assets/videos/fiesta-granollers.mp4"><img src="assets/photos/fiestas/fiesta-granollers.jpg" alt="Ambiente de baile en la fiesta de Granollers" loading="lazy"><div class="fan" aria-hidden="true"><img src="assets/photos/fiestas/granollers-08.jpg" width="419" height="560" alt="" loading="lazy" decoding="async"><img src="assets/photos/fiestas/granollers-05.jpg" width="419" height="560" alt="" loading="lazy" decoding="async"><img src="assets/photos/fiestas/granollers-01.jpg" width="453" height="560" alt="" loading="lazy" decoding="async"></div></div>
   <div class="pv-band__txt">
     <h2>Granollers</h2>
     <p><strong>Casino Club de Ritme</strong><br><span data-i18n="eventos.tardeo_desc_granollers">Tarde flamenca con música en vivo, baile y ambiente auténtico. La fiesta que no te puedes perder.</span></p>
@@ -82,7 +86,7 @@
   </div>
 </section>
 
-<section class="pv-band pv-band--rev pv-band--dark">
+<section class="pv-band pv-band--rev pv-band--dark" id="barcelona">
   <div class="pv-band__img pv-band__img--fan" data-auto-video="assets/videos/fiesta-costabreve.mp4"><img src="assets/photos/fiestas/fiesta-costabreve.jpg" alt="Pista llena en Costa Breve, Barcelona" loading="lazy"><div class="fan" aria-hidden="true"><img src="assets/photos/fiestas/costabreve-04.jpg" width="419" height="560" alt="" loading="lazy" decoding="async"><img src="assets/photos/fiestas/costabreve-01.jpg" width="422" height="560" alt="" loading="lazy" decoding="async"><img src="assets/photos/fiestas/costabreve-02.jpg" width="422" height="560" alt="" loading="lazy" decoding="async"></div></div>
   <div class="pv-band__txt">
     <h2>Barcelona</h2>
